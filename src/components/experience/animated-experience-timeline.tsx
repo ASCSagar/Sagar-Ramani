@@ -71,7 +71,7 @@ export function AnimatedExperienceTimeline({ items }: AnimatedExperienceTimeline
             scrollTrigger: {
               trigger: article,
               start: "top 86%",
-              once: true,
+              once: false,
             },
           });
 
@@ -87,7 +87,7 @@ export function AnimatedExperienceTimeline({ items }: AnimatedExperienceTimeline
               scrollTrigger: {
                 trigger: article,
                 start: "top 82%",
-                once: true,
+                once: false,
               },
             });
           }
@@ -104,7 +104,7 @@ export function AnimatedExperienceTimeline({ items }: AnimatedExperienceTimeline
               scrollTrigger: {
                 trigger: article,
                 start: "top 78%",
-                once: true,
+                once: false,
               },
             });
           }

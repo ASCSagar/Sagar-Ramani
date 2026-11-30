@@ -646,8 +646,8 @@ export function SelectedWorkShowcase() {
     >
       {/* Top Header Bar: visible across responsive breakpoints */}
       <div className="flex items-center justify-between w-full px-4 sm:px-6 lg:px-[2.5vw] shrink-0 mb-6 lg:mb-4 xl:mb-6 select-none">
-        <span className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#0C0C0C]/50">
-          CASE STUDIES {"//"} SELECTED WORK
+        <span className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#0C0C0C]/50 font-semibold">
+          04 {"//"} SELECTED WORK
         </span>
         <div className="flex items-center gap-3 sm:gap-4 font-mono text-xs text-[#0C0C0C]/70">
           <span className="tabular-nums font-medium">{formattedCounter}</span>

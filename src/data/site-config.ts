@@ -6,7 +6,7 @@ export const siteConfig = {
   location: "Vadodara, Gujarat, India",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://sagar-ramani.netlify.app",
   legacyPortfolioUrl: "https://sagar-ramani.netlify.app/",
-  email: "sagar.18beceg081@gmail.com",
+  email: "ramani.sagar512@gmail.com",
   social: {
     linkedin: "https://www.linkedin.com/in/sagar-ramani/",
     github: "https://github.com/SagarIR",

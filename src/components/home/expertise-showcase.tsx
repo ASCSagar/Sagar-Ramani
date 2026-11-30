@@ -347,6 +347,9 @@ export function ExpertiseShowcase() {
       {/* Header Area */}
       <div className="mb-14 grid grid-cols-1 gap-6 sm:mb-18 lg:mb-24 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
+          <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground font-semibold mb-3 sm:mb-4 block">
+            03 {"//"} TECHNICAL CAPABILITIES
+          </span>
           <h2 className="font-display text-[clamp(2.5rem,4.8vw,5.5rem)] font-medium tracking-[-0.038em] text-foreground leading-[1.06]">
             What I build.
             <br />

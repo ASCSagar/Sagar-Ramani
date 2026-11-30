@@ -143,6 +143,11 @@ export function TextRevealSection() {
     >
       {/* Restrict paragraph width to 81% on large desktop, leaving intentional negative space on the right */}
       <div className="w-full lg:w-[81%] text-left">
+        <div className="mb-6 sm:mb-8">
+          <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground font-semibold">
+            02 {"//"} PROFESSIONAL STATEMENT
+          </span>
+        </div>
         <p className="font-display text-[clamp(32px,4.4vw,88px)] font-medium tracking-[-0.038em] leading-[1.15] text-left">
           {STATEMENT_TOKENS.map((token) => {
             if (token.type === "pill") {

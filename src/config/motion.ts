@@ -56,7 +56,7 @@ export const MOTION_BREAKPOINTS = {
 export const SCROLL_TRIGGER_DEFAULTS = {
   start: "top 86%",
   end: "bottom 18%",
-  once: true,
+  once: false,
   invalidateOnRefresh: true,
 } as const;
 

@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { OrbitControls } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useTheme } from "@/components/providers/theme-provider";
 import * as THREE from "three";
 
 import { ParticleField } from "@/components/three/particle-field";
@@ -39,21 +38,6 @@ const DARK_SPHERE_PALETTE: SpherePalette = {
   particlesOpacity: 0.42,
   coreOpacity: 0.52,
   outerWireframeOpacity: 0.24,
-};
-
-const LIGHT_SPHERE_PALETTE: SpherePalette = {
-  primaryNode: "#5E7814",
-  secondaryNode: "#789620",
-  connectingLines: "#46551C",
-  orbitalRings: "#667A25",
-  particles: "#6D822A",
-  glowColor: "#789620",
-  nodeEmissiveIntensity: 0.16,
-  linesOpacity: 0.52,
-  ringsOpacity: 0.48,
-  particlesOpacity: 0.35,
-  coreOpacity: 0.48,
-  outerWireframeOpacity: 0.28,
 };
 
 interface SphereRigProps {
@@ -325,10 +309,9 @@ export default function EngineeringSphere({
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(true);
   const [isDocumentVisible, setIsDocumentVisible] = useState(true);
-  const { resolvedTheme } = useTheme();
 
-  const isDark = resolvedTheme !== "light";
-  const palette = isDark ? DARK_SPHERE_PALETTE : LIGHT_SPHERE_PALETTE;
+  const isDark = true;
+  const palette = DARK_SPHERE_PALETTE;
   const preset = THREE_QUALITY_PRESETS[qualityTier];
 
   useEffect(() => {
@@ -361,7 +344,7 @@ export default function EngineeringSphere({
     };
   }, []);
 
-  const shouldAnimate = isVisible && isDocumentVisible;
+  const shouldAnimate = isVisible && isDocumentVisible && !paused;
 
   return (
     <div

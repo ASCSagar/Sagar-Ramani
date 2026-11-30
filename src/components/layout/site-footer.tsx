@@ -21,13 +21,13 @@ export function SiteFooter() {
   return (
     <footer
       ref={footerRef}
-      className="relative w-full overflow-hidden bg-[#F1EFE9] text-[#0C0C0C] font-body print:hidden select-none border-t border-black/10 pt-10 sm:pt-14 lg:pt-16 pb-6 sm:pb-8 px-4 sm:px-6 lg:px-[2.5vw]"
+      className="relative w-full overflow-hidden bg-[#F1EFE9] text-[#0C0C0C] font-body print:hidden select-none border-t border-black/10 pt-10 sm:pt-14 lg:pt-16 pb-6 sm:pb-8 px-4 sm:px-6 lg:px-[2.5vw] lg:min-h-[calc(100dvh-5rem)] flex flex-col justify-between"
     >
-      <div className="w-full max-w-7xl mx-auto flex flex-col justify-between">
+      <div className="w-full max-w-7xl mx-auto flex flex-col justify-between flex-1">
         {/* Top 4-Region Grid: Contact, Index, Social, Back to Top */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Region A: Contact Information (5 columns on desktop) */}
-          <div className="md:col-span-6 lg:col-span-5 min-w-0 flex flex-col items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-8 items-start">
+          {/* Region A: Contact Information (6 columns on desktop, generous space for email) */}
+          <div className="md:col-span-12 lg:col-span-6 min-w-0 flex flex-col items-start">
             <span className="font-mono text-xs uppercase tracking-widest text-[#0C0C0C]/50 font-semibold mb-3 sm:mb-4">
               LET&apos;S CONNECT
             </span>
@@ -35,7 +35,7 @@ export function SiteFooter() {
             {/* Oversized Editorial Email */}
             <a
               href={`mailto:${siteConfig.email}`}
-              className="font-display text-[clamp(1.2rem,2.1vw,2.35rem)] font-bold tracking-tight text-[#0C0C0C] hover:text-[#556B1A] transition-colors leading-[1.1] block break-words [overflow-wrap:anywhere] max-w-full"
+              className="font-display text-[clamp(1.15rem,1.8vw,2.2rem)] font-bold tracking-tight text-[#0C0C0C] hover:text-[#556B1A] transition-colors leading-[1.15] block break-words [overflow-wrap:anywhere] max-w-full"
               aria-label={`Send email to ${siteConfig.email}`}
             >
               {siteConfig.email}
@@ -57,8 +57,8 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Region B: Navigation Index (3 columns on desktop) */}
-          <div className="md:col-span-3 lg:col-span-3 min-w-0">
+          {/* Region B: Navigation Index (2 columns on desktop) */}
+          <div className="md:col-span-4 lg:col-span-2 min-w-0">
             <span className="font-mono text-xs uppercase tracking-widest text-[#0C0C0C]/50 font-semibold mb-3 sm:mb-4 block">
               INDEX
             </span>
@@ -79,7 +79,7 @@ export function SiteFooter() {
           </div>
 
           {/* Region C: Social Links (2 columns on desktop) */}
-          <div className="md:col-span-3 lg:col-span-2 min-w-0">
+          <div className="md:col-span-4 lg:col-span-2 min-w-0">
             <span className="font-mono text-xs uppercase tracking-widest text-[#0C0C0C]/50 font-semibold mb-3 sm:mb-4 block">
               SOCIAL
             </span>
@@ -110,7 +110,7 @@ export function SiteFooter() {
           </div>
 
           {/* Region D: Back to Top Button (2 columns on desktop, right-aligned) */}
-          <div className="md:col-span-12 lg:col-span-2 min-w-0 flex justify-start lg:justify-end items-start pt-1">
+          <div className="md:col-span-4 lg:col-span-2 min-w-0 flex justify-start lg:justify-end items-start pt-1">
             <button
               type="button"
               onClick={handleScrollTop}

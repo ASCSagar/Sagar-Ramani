@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
-import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useAnimationSettings } from "@/components/providers/animation-provider";
 import { siteConfig } from "@/data/site-config";
 import { gsap } from "@/lib/gsap";
@@ -532,7 +531,7 @@ function ContactVisual() {
           <div className="text-emerald-400">$ connect --identity=&quot;sagar-ramani&quot;</div>
           <div className="text-white/60">&gt; Role: Full Stack Software Developer</div>
           <div className="text-white/60">&gt; Location: Vadodara, Gujarat, India</div>
-          <div className="text-white/60">&gt; Direct Email: sagar.18beceg081@gmail.com</div>
+          <div className="text-white/60">&gt; Direct Email: {siteConfig.email}</div>
           <div className="text-white/60">&gt; LinkedIn: in/sagar-ramani</div>
           <div className="text-white/60">&gt; GitHub: github.com/SagarIR</div>
           <div className="flex items-center gap-1 text-[#D0FF35] pt-1">
@@ -693,7 +692,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          {/* Right: Lime Contact Me pill, Theme Toggle, and MENU label with circular icon */}
+          {/* Right: Lime Contact Me pill and MENU label with circular icon */}
           <div className="flex items-center gap-2.5 sm:gap-4">
             {/* Lime-green "Contact Me" pill button */}
             <Link
@@ -703,9 +702,6 @@ export function SiteHeader() {
               <span className="hidden xs:inline">Contact Me</span>
               <span className="xs:hidden">Contact</span>
             </Link>
-
-            {/* Theme Switcher */}
-            <ThemeToggle />
 
             {/* MENU Label and Circular Hamburger Button */}
             <button
@@ -771,7 +767,7 @@ export function SiteHeader() {
                 </span>
               </Link>
 
-              {/* Right controls: Contact Me, ThemeToggle, and CLOSE label with circular X icon */}
+              {/* Right controls: Contact Me and CLOSE label with circular X icon */}
               <div className="flex items-center gap-2.5 sm:gap-4">
                 <Link
                   href="/contact"
@@ -781,8 +777,6 @@ export function SiteHeader() {
                   <span className="hidden xs:inline">Contact Me</span>
                   <span className="xs:hidden">Contact</span>
                 </Link>
-
-                <ThemeToggle />
 
                 {/* CLOSE button with circular X icon matching visual reference */}
                 <button

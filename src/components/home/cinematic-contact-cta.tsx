@@ -155,7 +155,7 @@ export function CinematicContactCTA() {
       <div className="relative z-10 flex items-center gap-2 mb-6 sm:mb-8 pointer-events-none select-none">
         <span className="size-2 rounded-full bg-[#D0FF35] animate-pulse" />
         <span className="font-mono text-xs uppercase tracking-widest text-white/50 font-semibold">
-          10 {"//"} CONTACT & COLLABORATION
+          09 {"//"} CONTACT & COLLABORATION
         </span>
       </div>
 
