@@ -1,17 +1,11 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 
-import { MagneticButton } from "@/components/animations/magnetic-button";
-import { ScrollReveal, StaggerReveal } from "@/components/animations/scroll-reveal";
-import { SpotlightCard } from "@/components/effects/spotlight-card";
 import {
   AnimatedExperienceTimeline,
   type TimelineEmployerItem,
   type TimelineProjectSummary,
 } from "@/components/experience/animated-experience-timeline";
-import { PageHeader } from "@/components/shared/page-header";
-import { buttonVariants } from "@/components/ui/button";
-import { CardContent } from "@/components/ui/card";
 import {
   experienceData,
   getEmployerDurationFormatted,
@@ -20,7 +14,6 @@ import {
 } from "@/data/experience";
 import { getProjectBySlug, projectKindLabels } from "@/data/projects";
 import { buildPageMetadata } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
   title: "Experience",
@@ -57,88 +50,96 @@ export default function ExperiencePage() {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-10 xl:px-12">
-      <PageHeader
-        eyebrow="Career Timeline"
-        title="Professional Experience"
-        description="Reverse chronological employment history with grouped designations, confirmed dates, calculated durations, and associated systems."
-      />
+    <div className="w-full bg-[#0C0C0C] text-[#FAF8F5] select-none">
+      {/* 1. EDITORIAL PAGE HEADER */}
+      <section className="relative w-full border-b border-white/10 pt-28 sm:pt-36 lg:pt-40 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-[2.5vw]">
+        <div className="max-w-7xl mx-auto flex flex-col gap-6 sm:gap-8">
+          {/* Eyebrow Pill */}
+          <div className="flex items-center gap-2">
+            <span className="size-2 rounded-full bg-[#D0FF35] animate-pulse" />
+            <span className="font-mono text-xs uppercase tracking-widest text-white/50 font-semibold">
+              02 {"//"} CAREER CHRONOLOGY &amp; PROGRESSION
+            </span>
+          </div>
 
-      {/* Career Progression Overview */}
-      <StaggerReveal className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div data-stagger-item>
-          <SpotlightCard className="h-full">
-            <CardContent className="space-y-1 py-5">
-              <p className="font-mono text-xs font-semibold tracking-wider text-accent-highlight uppercase">
-                Calculated Total Tenure
-              </p>
-              <p className="font-heading text-2xl font-bold tracking-tight text-foreground">
-                {totalCareerDuration}
-              </p>
-              <p className="font-body text-xs leading-relaxed text-muted-foreground">
-                Computed from confirmed start and end dates
-              </p>
-            </CardContent>
-          </SpotlightCard>
-        </div>
-
-        <div data-stagger-item>
-          <SpotlightCard className="h-full">
-            <CardContent className="space-y-1 py-5">
-              <p className="font-mono text-xs font-semibold tracking-wider text-accent-highlight uppercase">
-                Employers & Progression
-              </p>
-              <p className="font-heading text-2xl font-bold tracking-tight text-foreground">
-                {experienceData.length} Companies · {totalRoles} Roles
-              </p>
-              <p className="font-body text-xs leading-relaxed text-muted-foreground">
-                Trainee → Software Developer → React Developer → FSD Grade 2
-              </p>
-            </CardContent>
-          </SpotlightCard>
-        </div>
-
-        <div data-stagger-item>
-          <SpotlightCard className="h-full">
-            <CardContent className="space-y-1 py-5">
-              <p className="font-mono text-xs font-semibold tracking-wider text-accent-highlight uppercase">
-                Employment Timeline Span
-              </p>
-              <p className="font-heading text-2xl font-bold tracking-tight text-foreground">2022 – 2026</p>
-              <p className="font-body text-xs leading-relaxed text-muted-foreground">
-                All listed tenures are completed historical roles
-              </p>
-            </CardContent>
-          </SpotlightCard>
-        </div>
-      </StaggerReveal>
-
-      {/* Responsive Animated Timeline */}
-      <AnimatedExperienceTimeline items={timelineItems} />
-
-      <ScrollReveal>
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/80 bg-card/60 p-6">
-          <div className="space-y-1">
-            <h2 className="font-heading text-lg font-semibold text-foreground">
-              Explore the Systems Built Across These Roles
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              Browse the filterable project catalog or review the role-tailored résumé centre.
+          {/* Oversized Headline */}
+          <div className="max-w-5xl">
+            <h1 className="font-display text-[clamp(2.5rem,5.5vw,5.5rem)] font-bold tracking-[-0.035em] text-white leading-[1.05]">
+              4+ Years of Enterprise Engineering &amp; Architectural Growth
+            </h1>
+            <p className="mt-4 sm:mt-6 font-body text-base sm:text-xl text-white/70 max-w-3xl leading-relaxed">
+              Reverse chronological employment history with confirmed designations, verified dates, calculated tenures, and associated production systems.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <MagneticButton>
-              <Link href="/projects" className={cn(buttonVariants({ variant: "default" }))}>
-                Browse Projects
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </MagneticButton>
-            <Link href="/resume" className={cn(buttonVariants({ variant: "outline" }))}>
-              View Résumé
+
+          {/* Hairline Metadata Strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 border-t border-white/10 pt-6 font-mono text-xs text-white/60">
+            <div>
+              <span className="block text-white/30 uppercase tracking-widest text-[10px] mb-1">
+                TOTAL TENURE
+              </span>
+              <span className="text-[#D0FF35] font-semibold">{totalCareerDuration}</span>
+            </div>
+            <div>
+              <span className="block text-white/30 uppercase tracking-widest text-[10px] mb-1">
+                COMPANIES
+              </span>
+              <span className="text-white font-medium">{experienceData.length} Organizations</span>
+            </div>
+            <div>
+              <span className="block text-white/30 uppercase tracking-widest text-[10px] mb-1">
+                ROLES HELD
+              </span>
+              <span className="text-white font-medium">{totalRoles} Designations</span>
+            </div>
+            <div>
+              <span className="block text-white/30 uppercase tracking-widest text-[10px] mb-1">
+                TRAJECTORY
+              </span>
+              <span className="text-white/80 font-medium truncate block">
+                Trainee → FSD Grade 2
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. CHRONOLOGICAL TIMELINE SECTION */}
+      <section className="relative w-full border-b border-white/10 py-16 sm:py-24 px-4 sm:px-6 lg:px-[2.5vw]">
+        <div className="max-w-7xl mx-auto">
+          <AnimatedExperienceTimeline items={timelineItems} />
+        </div>
+      </section>
+
+      {/* 3. NEXT NAVIGATION STRIP */}
+      <section className="relative w-full py-16 px-4 sm:px-6 lg:px-[2.5vw]">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 p-8 rounded-2xl border border-white/10 bg-white/[0.02]">
+          <div className="space-y-1 text-center sm:text-left">
+            <h3 className="font-heading text-xl font-bold text-white">
+              Explore the Systems Built Across These Roles
+            </h3>
+            <p className="font-body text-xs sm:text-sm text-white/60">
+              Browse the filterable project catalog or review role-tailored résumés.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-4">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 rounded-full bg-[#D0FF35] px-6 py-3 font-mono text-xs font-bold text-[#0C0C0C] uppercase tracking-wider hover:bg-white transition-colors"
+            >
+              <span>Browse Projects</span>
+              <ArrowRight className="size-4" />
+            </Link>
+            <Link
+              href="/resume"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-6 py-3 font-mono text-xs font-medium text-white uppercase tracking-wide hover:bg-white/10 transition-all"
+            >
+              <FileText className="size-4" />
+              <span>View Résumé</span>
             </Link>
           </div>
         </div>
-      </ScrollReveal>
+      </section>
     </div>
   );
 }

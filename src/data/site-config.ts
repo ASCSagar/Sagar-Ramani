@@ -23,7 +23,6 @@ export const siteConfig = {
     { label: "Experience", href: "/experience" },
     { label: "Projects", href: "/projects" },
     { label: "Skills", href: "/skills" },
-    { label: "Education", href: "/education" },
     { label: "Résumé", href: "/resume" },
     { label: "Contact", href: "/contact" },
   ],

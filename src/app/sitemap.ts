@@ -9,7 +9,6 @@ const STATIC_ROUTES = [
   "/experience",
   "/projects",
   "/skills",
-  "/education",
   "/resume",
   "/contact",
 ];

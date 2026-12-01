@@ -8,7 +8,6 @@ import { Controller, useForm } from "react-hook-form";
 
 import { MagneticButton } from "@/components/animations/magnetic-button";
 import { useAnimationSettings } from "@/components/providers/animation-provider";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -56,7 +55,6 @@ export function ContactForm() {
   });
 
   const onSubmit = async (values: ContactFormValues) => {
-    // Prevent immediate duplicate submission of identical content
     const submissionKey = `${values.email}:${values.purpose}:${values.message.trim()}`;
     if (lastSubmittedKey === submissionKey) {
       setStatus({
@@ -102,7 +100,7 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate aria-label="Contact form" className="space-y-5">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate aria-label="Contact form" className="space-y-6">
       {/* Honeypot field hidden from human users */}
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="contact-website">Website</label>
@@ -115,63 +113,71 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="contact-name">Name</Label>
+          <Label htmlFor="contact-name" className="font-mono text-xs uppercase tracking-wider text-white/70">
+            Name
+          </Label>
           <Input
             id="contact-name"
             placeholder="Your name"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "contact-name-error" : undefined}
-            className="transition-colors focus-visible:border-primary"
+            className="h-11 rounded-xl border-white/15 bg-black/40 text-sm text-white placeholder:text-white/35 transition-colors focus-visible:border-[#D0FF35]"
             {...register("name")}
           />
           {errors.name ? (
-            <p id="contact-name-error" role="alert" className="text-xs text-destructive">
+            <p id="contact-name-error" role="alert" className="font-mono text-xs text-red-400">
               {errors.name.message}
             </p>
           ) : null}
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="contact-email">Email</Label>
+          <Label htmlFor="contact-email" className="font-mono text-xs uppercase tracking-wider text-white/70">
+            Email
+          </Label>
           <Input
             id="contact-email"
             type="email"
             placeholder="you@company.com"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "contact-email-error" : undefined}
-            className="transition-colors focus-visible:border-primary"
+            className="h-11 rounded-xl border-white/15 bg-black/40 text-sm text-white placeholder:text-white/35 transition-colors focus-visible:border-[#D0FF35]"
             {...register("email")}
           />
           {errors.email ? (
-            <p id="contact-email-error" role="alert" className="text-xs text-destructive">
+            <p id="contact-email-error" role="alert" className="font-mono text-xs text-red-400">
               {errors.email.message}
             </p>
           ) : null}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="contact-company">Company (Optional)</Label>
+          <Label htmlFor="contact-company" className="font-mono text-xs uppercase tracking-wider text-white/70">
+            Company (Optional)
+          </Label>
           <Input
             id="contact-company"
             placeholder="Organization or team"
             aria-invalid={Boolean(errors.company)}
             aria-describedby={errors.company ? "contact-company-error" : undefined}
-            className="transition-colors focus-visible:border-primary"
+            className="h-11 rounded-xl border-white/15 bg-black/40 text-sm text-white placeholder:text-white/35 transition-colors focus-visible:border-[#D0FF35]"
             {...register("company")}
           />
           {errors.company ? (
-            <p id="contact-company-error" role="alert" className="text-xs text-destructive">
+            <p id="contact-company-error" role="alert" className="font-mono text-xs text-red-400">
               {errors.company.message}
             </p>
           ) : null}
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="contact-purpose">Enquiry Purpose</Label>
+          <Label htmlFor="contact-purpose" className="font-mono text-xs uppercase tracking-wider text-white/70">
+            Enquiry Purpose
+          </Label>
           <Controller
             name="purpose"
             control={control}
@@ -184,13 +190,13 @@ export function ContactForm() {
               >
                 <SelectTrigger
                   id="contact-purpose"
-                  className="w-full transition-colors"
+                  className="h-11 w-full rounded-xl border-white/15 bg-black/40 text-sm text-white transition-colors"
                   aria-invalid={Boolean(errors.purpose)}
                   aria-describedby={errors.purpose ? "contact-purpose-error" : undefined}
                 >
                   <SelectValue placeholder="Select a purpose" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="border-white/15 bg-[#121212] text-white">
                   {enquiryPurposes.map((purpose) => (
                     <SelectItem key={purpose} value={purpose}>
                       {purpose}
@@ -201,7 +207,7 @@ export function ContactForm() {
             )}
           />
           {errors.purpose ? (
-            <p id="contact-purpose-error" role="alert" className="text-xs text-destructive">
+            <p id="contact-purpose-error" role="alert" className="font-mono text-xs text-red-400">
               {errors.purpose.message}
             </p>
           ) : null}
@@ -209,18 +215,20 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="contact-message">Message</Label>
+        <Label htmlFor="contact-message" className="font-mono text-xs uppercase tracking-wider text-white/70">
+          Message
+        </Label>
         <Textarea
           id="contact-message"
           rows={5}
           placeholder="Share a brief overview of your project, role, or engineering goals."
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
-          className="transition-colors focus-visible:border-primary"
+          className="rounded-xl border-white/15 bg-black/40 text-sm text-white placeholder:text-white/35 transition-colors focus-visible:border-[#D0FF35]"
           {...register("message")}
         />
         {errors.message ? (
-          <p id="contact-message-error" role="alert" className="text-xs text-destructive">
+          <p id="contact-message-error" role="alert" className="font-mono text-xs text-red-400">
             {errors.message.message}
           </p>
         ) : null}
@@ -238,12 +246,12 @@ export function ContactForm() {
               role={status.type === "error" ? "alert" : "status"}
               className={
                 status.type === "success"
-                  ? "flex items-start gap-2 rounded-lg border border-primary/30 bg-primary/10 p-3 text-sm text-foreground"
-                  : "flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+                  ? "flex items-start gap-2.5 rounded-xl border border-[#D0FF35]/40 bg-[#D0FF35]/10 p-4 font-body text-sm text-white"
+                  : "flex items-start gap-2.5 rounded-xl border border-red-500/40 bg-red-500/10 p-4 font-body text-sm text-red-300"
               }
             >
               {status.type === "success" ? (
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#D0FF35]" aria-hidden="true" />
               ) : (
                 <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               )}
@@ -254,11 +262,10 @@ export function ContactForm() {
       </div>
 
       <MagneticButton className="w-full sm:w-auto">
-        <Button
+        <button
           type="submit"
-          size="lg"
           disabled={isSubmitting}
-          className="w-full sm:w-auto cursor-pointer"
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#D0FF35] px-8 py-4 font-mono text-xs sm:text-sm font-bold text-[#0C0C0C] uppercase tracking-wider transition-all hover:bg-white active:scale-95 disabled:opacity-50 cursor-pointer shadow-[0_0_25px_rgba(208,255,55,0.2)]"
         >
           {isSubmitting ? (
             <>
@@ -271,7 +278,7 @@ export function ContactForm() {
               <span>Send Message</span>
             </>
           )}
-        </Button>
+        </button>
       </MagneticButton>
     </form>
   );

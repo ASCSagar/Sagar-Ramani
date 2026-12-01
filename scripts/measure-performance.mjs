@@ -10,7 +10,6 @@ const ROUTES = [
   { path: "/projects", name: "Projects" },
   { path: "/projects/truevalue-platform", name: "Project: TrueValue Platform" },
   { path: "/skills", name: "Skills" },
-  { path: "/education", name: "Education" },
   { path: "/resume", name: "Resume" },
   { path: "/contact", name: "Contact" },
 ];

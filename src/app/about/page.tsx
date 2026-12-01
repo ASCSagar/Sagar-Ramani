@@ -6,35 +6,21 @@ import {
   Briefcase,
   Code2,
   Compass,
-  ExternalLink,
   FileText,
   GraduationCap,
   Layers,
   Mail,
-  MapPin,
   Server,
   ShieldCheck,
 } from "lucide-react";
 
-import { MagneticButton } from "@/components/animations/magnetic-button";
-import {
-  ParallaxImage,
-  ScrollReveal,
-  StaggerReveal,
-} from "@/components/animations/scroll-reveal";
-import { SplitTextReveal } from "@/components/animations/split-text-reveal";
-import { SpotlightCard } from "@/components/effects/spotlight-card";
-import { PageHeader } from "@/components/shared/page-header";
+import { ParallaxImage } from "@/components/animations/scroll-reveal";
 import { GitHubIcon, LinkedInIcon } from "@/components/shared/social-icons";
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { educationData } from "@/data/education";
 import { getTotalCareerDurationFormatted } from "@/data/experience";
 import { profileData } from "@/data/profile";
 import { siteConfig } from "@/data/site-config";
 import { buildPageMetadata } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
   title: "About",
@@ -47,31 +33,37 @@ export default function AboutPage() {
 
   const expertisePillars = [
     {
+      number: "01",
       title: "Full Stack Development",
       icon: Layers,
       content: profileData.aboutNarrative.fullStackExpertise,
     },
     {
+      number: "02",
       title: "Frontend Engineering",
       icon: Code2,
       content: profileData.aboutNarrative.frontendExpertise,
     },
     {
+      number: "03",
       title: "Backend & API Engineering",
       icon: Server,
       content: profileData.aboutNarrative.backendExpertise,
     },
     {
+      number: "04",
       title: "Enterprise Applications",
       icon: Briefcase,
       content: profileData.aboutNarrative.enterpriseExperience,
     },
     {
+      number: "05",
       title: "AI Integration & Automation",
       icon: Bot,
       content: profileData.aboutNarrative.aiAutomationExperience,
     },
     {
+      number: "06",
       title: "Development Philosophy",
       icon: Compass,
       content: profileData.aboutNarrative.developmentPhilosophy,
@@ -79,252 +71,369 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-10 xl:px-12">
-      <PageHeader
-        eyebrow="About"
-        title={profileData.name}
-        description={profileData.headline}
-      />
+    <div className="w-full bg-[#0C0C0C] text-[#FAF8F5] select-none">
+      {/* 1. EDITORIAL PAGE HEADER */}
+      <section className="relative w-full border-b border-white/10 pt-28 sm:pt-36 lg:pt-40 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-[2.5vw]">
+        <div className="max-w-7xl mx-auto flex flex-col gap-6 sm:gap-8">
+          {/* Eyebrow Pill */}
+          <div className="flex items-center gap-2">
+            <span className="size-2 rounded-full bg-[#D0FF35] animate-pulse" />
+            <span className="font-mono text-xs uppercase tracking-widest text-white/50 font-semibold">
+              01 {"//"} BIOGRAPHY &amp; ENGINEERING PROFILE
+            </span>
+          </div>
 
-      <div className="space-y-12">
-        {/* Editorial Intro & Portrait */}
-        <ScrollReveal className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Card className="overflow-hidden border-border/80 bg-card/60 pt-0">
-              <ParallaxImage className="relative aspect-[4/3] w-full bg-muted">
+          {/* Oversized Headline */}
+          <div className="max-w-5xl">
+            <h1 className="font-display text-[clamp(2.5rem,5.5vw,5.5rem)] font-bold tracking-[-0.035em] text-white leading-[1.05]">
+              Architecting Scalable Systems &amp; Modern Digital Experiences
+            </h1>
+            <p className="mt-4 sm:mt-6 font-body text-base sm:text-xl text-white/70 max-w-3xl leading-relaxed">
+              {profileData.headline}
+            </p>
+          </div>
+
+          {/* Hairline Metadata Strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 border-t border-white/10 pt-6 font-mono text-xs text-white/60">
+            <div>
+              <span className="block text-white/30 uppercase tracking-widest text-[10px] mb-1">
+                IDENTITY
+              </span>
+              <span className="text-white font-medium">{profileData.name}</span>
+            </div>
+            <div>
+              <span className="block text-white/30 uppercase tracking-widest text-[10px] mb-1">
+                DESIGNATION
+              </span>
+              <span className="text-white font-medium">{profileData.designation}</span>
+            </div>
+            <div>
+              <span className="block text-white/30 uppercase tracking-widest text-[10px] mb-1">
+                LOCATION
+              </span>
+              <span className="text-white font-medium">{profileData.location}</span>
+            </div>
+            <div>
+              <span className="block text-white/30 uppercase tracking-widest text-[10px] mb-1">
+                EXPERIENCE
+              </span>
+              <span className="text-[#D0FF35] font-semibold">{profileData.experience} ({totalTenure})</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. BIOGRAPHY & VISUAL OVERVIEW */}
+      <section className="relative w-full border-b border-white/10 py-16 sm:py-24 px-4 sm:px-6 lg:px-[2.5vw]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Visual Column */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-white/5 shadow-2xl">
+              <ParallaxImage className="relative aspect-[4/5] w-full">
                 <Image
                   src={profileData.aboutImage}
                   alt={`${profileData.name}, ${profileData.designation}`}
                   fill
-                  loading="eager"
+                  priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
+                  className="object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700"
                 />
               </ParallaxImage>
-              <CardContent className="space-y-4 pt-5">
-                <div className="flex items-center gap-3">
-                  <div className="relative size-12 shrink-0 overflow-hidden rounded-xl border border-border">
-                    <Image
-                      src={profileData.portraitImage}
-                      alt={`${profileData.name} portrait`}
-                      fill
-                      sizes="48px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div>
-                    <p className="font-heading text-sm font-semibold text-foreground">
-                      {profileData.name}
-                    </p>
-                    <p className="text-xs text-muted-foreground">{profileData.designation}</p>
-                  </div>
-                </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3">
-                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <MapPin className="size-3.5 text-primary" aria-hidden="true" />
-                    {profileData.location}
-                  </span>
-                  <Badge variant="secondary" className="font-mono text-xs">
-                    {profileData.experience} ({totalTenure})
-                  </Badge>
+              {/* Inset Portrait Avatar */}
+              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl backdrop-blur-md bg-black/75 border border-white/15 flex items-center gap-3">
+                <div className="relative size-12 shrink-0 overflow-hidden rounded-lg border border-[#D0FF35]/30">
+                  <Image
+                    src={profileData.portraitImage}
+                    alt={`${profileData.name} portrait`}
+                    fill
+                    sizes="48px"
+                    className="object-cover"
+                  />
                 </div>
+                <div className="min-w-0">
+                  <p className="font-heading text-sm font-bold text-white truncate">
+                    {profileData.name}
+                  </p>
+                  <p className="font-mono text-[11px] text-white/60 truncate">
+                    {profileData.designation}
+                  </p>
+                </div>
+              </div>
+            </div>
 
-                <div className="flex flex-wrap gap-2 pt-1">
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background/70 px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
-                  >
-                    <Mail className="size-3.5 text-primary" aria-hidden="true" />
-                    Email
-                  </a>
-                  <a
-                    href={siteConfig.social.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background/70 px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
-                  >
-                    <LinkedInIcon className="size-3.5 text-primary" />
-                    LinkedIn
-                  </a>
-                  <a
-                    href={siteConfig.social.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background/70 px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
-                  >
-                    <GitHubIcon className="size-3.5 text-primary" />
-                    GitHub
-                  </a>
-                  <a
-                    href={siteConfig.legacyPortfolioUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background/70 px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
-                  >
-                    <ExternalLink className="size-3.5 text-primary" aria-hidden="true" />
-                    Legacy Portfolio
-                  </a>
-                </div>
-              </CardContent>
-            </Card>
+            {/* Quick Contact & Verified Channels */}
+            <div className="flex flex-wrap gap-2.5 pt-2">
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-mono text-xs font-medium text-white/80 hover:bg-[#D0FF35] hover:text-[#0C0C0C] hover:border-[#D0FF35] transition-all"
+              >
+                <Mail className="size-3.5 text-[#D0FF35] group-hover:text-[#0C0C0C]" />
+                <span>Email</span>
+              </a>
+              <a
+                href={siteConfig.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-mono text-xs font-medium text-white/80 hover:bg-[#D0FF35] hover:text-[#0C0C0C] hover:border-[#D0FF35] transition-all"
+              >
+                <LinkedInIcon className="size-3.5" />
+                <span>LinkedIn ↗</span>
+              </a>
+              <a
+                href={siteConfig.social.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-mono text-xs font-medium text-white/80 hover:bg-[#D0FF35] hover:text-[#0C0C0C] hover:border-[#D0FF35] transition-all"
+              >
+                <GitHubIcon className="size-3.5" />
+                <span>GitHub ↗</span>
+              </a>
+            </div>
           </div>
 
-          <div className="space-y-6 lg:col-span-7">
-            <Card className="border-border/80 bg-card/60">
-              <CardHeader>
-                <CardTitle className="text-xl">Career Overview</CardTitle>
-                <CardDescription>
-                  Verified professional summary across three engineering organizations
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4 text-sm leading-relaxed text-muted-foreground">
-                <p>{profileData.summary}</p>
-                <p>{profileData.aboutNarrative.careerOverview}</p>
-              </CardContent>
-            </Card>
+          {/* Narrative Column */}
+          <div className="lg:col-span-7 flex flex-col gap-8">
+            <div className="space-y-4">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#D0FF35] font-semibold">
+                EXECUTIVE SUMMARY
+              </span>
+              <p className="font-body text-lg sm:text-xl text-white/90 leading-relaxed font-light">
+                {profileData.summary}
+              </p>
+              <p className="font-body text-sm sm:text-base text-white/70 leading-relaxed">
+                {profileData.aboutNarrative.careerOverview}
+              </p>
+            </div>
 
-            <Card className="border-border/80 bg-card/60">
-              <CardHeader>
-                <CardTitle className="text-lg">Core Areas of Expertise</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-wrap gap-2">
+            {/* Core Competencies List */}
+            <div className="border-t border-white/10 pt-6 space-y-4">
+              <span className="font-mono text-xs uppercase tracking-widest text-white/40 font-semibold block">
+                CORE TECHNICAL COMPETENCIES
+              </span>
+              <div className="flex flex-wrap gap-2">
                 {profileData.expertise.map((area) => (
-                  <Badge
+                  <span
                     key={area}
-                    variant="outline"
-                    className="bg-background/70 px-3 py-1 text-xs"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-xs text-white/80 hover:border-[#D0FF35]/50 transition-colors"
                   >
+                    <span className="size-1.5 rounded-full bg-[#D0FF35]" />
                     {area}
-                  </Badge>
+                  </span>
                 ))}
-              </CardContent>
-            </Card>
+              </div>
+            </div>
 
-            <div className="flex flex-wrap gap-3">
-              <MagneticButton>
-                <Link href="/resume" className={cn(buttonVariants({ variant: "default" }))}>
-                  <FileText className="size-4" aria-hidden="true" />
-                  View Résumé Centre
-                </Link>
-              </MagneticButton>
-              <MagneticButton>
-                <Link href="/contact" className={cn(buttonVariants({ variant: "outline" }))}>
-                  <Mail className="size-4" aria-hidden="true" />
-                  Contact Me
-                </Link>
-              </MagneticButton>
-              <Link href="/projects" className={cn(buttonVariants({ variant: "ghost" }))}>
-                Explore Projects
-                <ArrowRight className="size-4" aria-hidden="true" />
+            {/* Primary Action Buttons */}
+            <div className="border-t border-white/10 pt-6 flex flex-wrap gap-4">
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-2 rounded-full bg-[#D0FF35] px-6 py-3 font-mono text-xs font-semibold text-[#0C0C0C] uppercase tracking-wide transition-all hover:bg-white active:scale-95 shadow-sm"
+              >
+                <span>Explore Projects</span>
+                <ArrowRight className="size-3.5" />
+              </Link>
+              <Link
+                href="/resume"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-6 py-3 font-mono text-xs font-medium text-white uppercase tracking-wide hover:bg-white/10 transition-all active:scale-95"
+              >
+                <FileText className="size-3.5" />
+                <span>View Résumé</span>
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-6 py-3 font-mono text-xs font-medium text-white uppercase tracking-wide hover:bg-white/10 transition-all active:scale-95"
+              >
+                <Mail className="size-3.5" />
+                <span>Contact Me</span>
               </Link>
             </div>
           </div>
-        </ScrollReveal>
+        </div>
+      </section>
 
-        {/* Engineering Pillars */}
-        <section aria-labelledby="engineering-pillars-heading" className="space-y-6">
-          <div>
-            <p className="font-mono text-xs font-semibold tracking-wider text-accent-highlight uppercase">
-              Engineering Focus
+      {/* 3. ENGINEERING PILLARS & ARCHITECTURAL PHILOSOPHY */}
+      <section className="relative w-full border-b border-white/10 py-16 sm:py-24 px-4 sm:px-6 lg:px-[2.5vw]">
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="size-2 rounded-full bg-[#D0FF35]" />
+                <span className="font-mono text-xs uppercase tracking-widest text-white/50 font-semibold">
+                  02 {"//"} ENGINEERING PILLARS
+                </span>
+              </div>
+              <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white">
+                Technical Foundations &amp; Architecture
+              </h2>
+            </div>
+            <p className="font-mono text-xs text-white/40 max-w-sm">
+              Core paradigms governing full stack delivery, API design, and automation.
             </p>
-            <SplitTextReveal
-              as="h2"
-              id="engineering-pillars-heading"
-              text="Technical Expertise & Engineering Philosophy"
-              className="mt-1 font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
-            />
           </div>
 
-          <StaggerReveal className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {expertisePillars.map((pillar) => {
               const Icon = pillar.icon;
               return (
-                <div key={pillar.title} data-stagger-item>
-                  <SpotlightCard className="h-full">
-                    <div className="flex h-full flex-col gap-3 py-5">
-                      <CardHeader>
-                        <Icon className="mb-1 size-5 text-primary" aria-hidden="true" />
-                        <CardTitle className="text-base">{pillar.title}</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm leading-relaxed text-muted-foreground">
-                          {pillar.content}
-                        </p>
-                      </CardContent>
+                <div
+                  key={pillar.title}
+                  className="group relative flex flex-col justify-between p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-[#D0FF35]/40 transition-all duration-300"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-bold text-[#D0FF35]">
+                        {pillar.number}
+                      </span>
+                      <Icon className="size-5 text-white/50 group-hover:text-[#D0FF35] transition-colors" />
                     </div>
-                  </SpotlightCard>
+                    <h3 className="font-heading text-lg font-bold text-white tracking-tight">
+                      {pillar.title}
+                    </h3>
+                    <p className="font-body text-xs sm:text-sm text-white/70 leading-relaxed">
+                      {pillar.content}
+                    </p>
+                  </div>
                 </div>
               );
             })}
-          </StaggerReveal>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        {/* Professional Strengths & Education Summary */}
-        <ScrollReveal className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <Card className="border-border/80 bg-card/60 lg:col-span-7">
-            <CardHeader>
-              <CardTitle className="inline-flex items-center gap-2 text-lg">
-                <ShieldCheck className="size-4 text-primary" aria-hidden="true" />
-                Professional Strengths
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {profileData.strengths.map((strength) => (
-                <div
-                  key={strength.id}
-                  className="rounded-xl border border-border/70 bg-background/60 p-4 transition-colors hover:border-primary/35"
-                >
-                  <p className="font-heading text-sm font-semibold text-foreground">
-                    {strength.title}
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                    {strength.description}
-                  </p>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+      {/* 4. PROFESSIONAL STRENGTHS */}
+      <section className="relative w-full border-b border-white/10 py-16 sm:py-24 px-4 sm:px-6 lg:px-[2.5vw]">
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="size-2 rounded-full bg-[#D0FF35]" />
+                <span className="font-mono text-xs uppercase tracking-widest text-white/50 font-semibold">
+                  03 {"//"} ARCHITECTURAL STRENGTHS
+                </span>
+              </div>
+              <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white">
+                Proven Delivery Capabilities
+              </h2>
+            </div>
+            <p className="font-mono text-xs text-white/40 max-w-sm">
+              Demonstrated production competencies across enterprise applications.
+            </p>
+          </div>
 
-          <Card className="border-border/80 bg-card/60 lg:col-span-5">
-            <CardHeader className="flex flex-row items-center justify-between gap-2">
-              <CardTitle className="inline-flex items-center gap-2 text-lg">
-                <GraduationCap className="size-4 text-primary" aria-hidden="true" />
-                Education Summary
-              </CardTitle>
-              <Link
-                href="/education"
-                className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {profileData.strengths.map((strength, index) => (
+              <div
+                key={strength.id}
+                className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/25 transition-all space-y-3"
               >
-                Full Timeline
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {educationData.slice(0, 2).map((edu) => (
-                <div
-                  key={edu.id}
-                  className="rounded-xl border border-border/70 bg-background/60 p-4 transition-colors hover:border-primary/35"
-                >
-                  <p className="font-heading text-sm font-semibold text-foreground">
-                    {edu.degree}
-                    {edu.specialization ? ` (${edu.specialization})` : ""}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">{edu.institution}</p>
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] text-muted-foreground">
-                      {edu.period}
-                    </span>
-                    <Badge variant="outline" className="border-primary/30 text-xs text-primary">
-                      {edu.scoreLabel}: {edu.grade}
-                    </Badge>
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs text-[#D0FF35] font-semibold">
+                    0{index + 1}
+                  </span>
+                  <span className="h-px flex-1 bg-white/10" />
+                  <ShieldCheck className="size-4 text-[#D0FF35]" />
+                </div>
+                <h3 className="font-heading text-lg font-bold text-white">
+                  {strength.title}
+                </h3>
+                <p className="font-body text-xs sm:text-sm text-white/70 leading-relaxed">
+                  {strength.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. ACADEMIC FOUNDATIONS & CREDENTIALS (INTEGRATED EDUCATION SECTION) */}
+      <section
+        id="education"
+        className="relative w-full border-b border-white/10 py-16 sm:py-24 px-4 sm:px-6 lg:px-[2.5vw] scroll-mt-24"
+      >
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="size-2 rounded-full bg-[#D0FF35]" />
+                <span className="font-mono text-xs uppercase tracking-widest text-white/50 font-semibold">
+                  04 {"//"} ACADEMIC FOUNDATIONS
+                </span>
+              </div>
+              <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white">
+                Education &amp; Qualifications
+              </h2>
+            </div>
+            <p className="font-mono text-xs text-white/40 max-w-sm">
+              Verified undergraduate Computer Engineering degree and scientific foundations.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            {educationData.map((edu, index) => (
+              <div
+                key={edu.id}
+                className="group relative p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-[#D0FF35]/40 transition-all duration-300"
+              >
+                <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+                  <div className="space-y-2 max-w-3xl">
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono text-xs text-[#D0FF35] font-semibold">
+                        0{index + 1}
+                      </span>
+                      <span className="font-mono text-xs uppercase tracking-wider text-white/40">
+                        {edu.period}
+                      </span>
+                    </div>
+
+                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-white group-hover:text-[#D0FF35] transition-colors">
+                      {edu.degree}
+                      {edu.specialization ? ` (${edu.specialization})` : ""}
+                    </h3>
+
+                    <p className="font-body text-sm font-medium text-white/80">
+                      {edu.institution}
+                      {edu.location ? ` · ${edu.location}` : ""}
+                    </p>
+
+                    <p className="font-body text-xs sm:text-sm text-white/60 leading-relaxed pt-2">
+                      {edu.summary}
+                    </p>
+                  </div>
+
+                  <div className="shrink-0 self-start lg:self-auto">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-[#D0FF35]/30 bg-[#D0FF35]/10 px-4 py-1.5 font-mono text-xs font-semibold text-[#D0FF35]">
+                      <GraduationCap className="size-3.5" />
+                      <span>{edu.scoreLabel}: {edu.grade}</span>
+                    </div>
                   </div>
                 </div>
-              ))}
-            </CardContent>
-          </Card>
-        </ScrollReveal>
-      </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. NEXT NAVIGATION STRIP */}
+      <section className="relative w-full py-16 px-4 sm:px-6 lg:px-[2.5vw]">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 p-8 rounded-2xl border border-white/10 bg-white/[0.02]">
+          <div className="space-y-1 text-center sm:text-left">
+            <h3 className="font-heading text-xl font-bold text-white">
+              Explore Professional Experience
+            </h3>
+            <p className="font-body text-xs sm:text-sm text-white/60">
+              Review confirmed tenures across La Net Team, Anant Soft Computing, and ETD.
+            </p>
+          </div>
+          <Link
+            href="/experience"
+            className="inline-flex items-center gap-2 rounded-full bg-[#D0FF35] px-6 py-3 font-mono text-xs font-bold text-[#0C0C0C] uppercase tracking-wider hover:bg-white transition-colors"
+          >
+            <span>View Experience Timeline</span>
+            <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

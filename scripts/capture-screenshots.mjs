@@ -10,7 +10,6 @@ const ROUTES = [
   { path: "/projects", name: "projects" },
   { path: "/projects/truevalue-platform", name: "project-truevalue" },
   { path: "/skills", name: "skills" },
-  { path: "/education", name: "education" },
   { path: "/resume", name: "resume" },
   { path: "/contact", name: "contact" },
 ];
@@ -24,7 +23,7 @@ const VIEWPORTS = [
   { name: "desktop-1920", width: 1920, height: 1080 },
 ];
 
-const THEMES = ["dark", "light"];
+const THEMES = ["dark"];
 const PORT = 3005;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
-  ExternalLink,
+  ArrowUpRight,
   Layers,
   LayoutGrid,
   List,
@@ -15,19 +15,8 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
-import { SpotlightCard, TiltCard } from "@/components/effects/spotlight-card";
 import { useAnimationSettings } from "@/components/providers/animation-provider";
 import { ConceptualPreview } from "@/components/shared/conceptual-preview";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -193,172 +182,198 @@ export function ProjectsCatalog({
   };
 
   return (
-    <div className="space-y-8">
-      {/* Filter & Search Bar */}
-      <Card className="border-border/80 bg-card/60">
-        <CardContent className="space-y-4 pt-2">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="relative w-full lg:max-w-md">
-              <Search
-                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-                aria-hidden="true"
-              />
-              <Input
-                type="search"
-                value={searchQuery}
-                onChange={(event) =>
-                  updateParams({ q: event.target.value ? event.target.value : null })
-                }
-                placeholder="Search projects, modules, technologies, or industries..."
-                aria-label="Search projects"
-                className="pl-9"
-              />
-            </div>
+    <div className="space-y-10">
+      {/* Filter & Search Toolbar */}
+      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6 space-y-5">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative w-full lg:max-w-md">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-white/40"
+              aria-hidden="true"
+            />
+            <Input
+              type="search"
+              value={searchQuery}
+              onChange={(event) =>
+                updateParams({ q: event.target.value ? event.target.value : null })
+              }
+              placeholder="Search projects, modules, technologies, or industries..."
+              aria-label="Search projects"
+              className="h-11 rounded-full border-white/15 bg-black/40 pl-10 text-sm text-white placeholder:text-white/40 focus-visible:border-[#D0FF35]"
+            />
+          </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              aria-pressed={featuredOnly}
+              onClick={() => updateParams({ featured: featuredOnly ? null : "true" })}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer active:scale-95",
+                featuredOnly
+                  ? "border-[#D0FF35] bg-[#D0FF35] text-[#0C0C0C]"
+                  : "border-white/15 bg-white/5 text-white/75 hover:border-white/30 hover:text-white"
+              )}
+            >
+              <Sparkles className="size-3.5" aria-hidden="true" />
+              <span>Featured Only</span>
+            </button>
+
+            <div
+              className="inline-flex items-center rounded-full border border-white/15 bg-black/50 p-1"
+              role="group"
+              aria-label="Catalog layout view"
+            >
+              <button
                 type="button"
-                size="sm"
-                variant={featuredOnly ? "default" : "outline"}
-                aria-pressed={featuredOnly}
-                onClick={() => updateParams({ featured: featuredOnly ? null : "true" })}
-                className="transition-transform active:scale-95"
+                aria-pressed={viewMode === "grid"}
+                aria-label="Grid view"
+                onClick={() => updateParams({ view: null })}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-xs uppercase transition-all cursor-pointer",
+                  viewMode === "grid"
+                    ? "bg-white/15 text-white font-semibold"
+                    : "text-white/50 hover:text-white"
+                )}
               >
-                <Sparkles className="size-3.5" aria-hidden="true" />
-                Featured Only
-              </Button>
-
-              <div
-                className="inline-flex items-center rounded-lg border border-border bg-background/70 p-0.5"
-                role="group"
-                aria-label="Catalog layout view"
+                <LayoutGrid className="size-3.5" aria-hidden="true" />
+                <span>Grid</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === "list"}
+                aria-label="List view"
+                onClick={() => updateParams({ view: "list" })}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-xs uppercase transition-all cursor-pointer",
+                  viewMode === "list"
+                    ? "bg-white/15 text-white font-semibold"
+                    : "text-white/50 hover:text-white"
+                )}
               >
-                <Button
-                  type="button"
-                  size="xs"
-                  variant={viewMode === "grid" ? "secondary" : "ghost"}
-                  aria-pressed={viewMode === "grid"}
-                  aria-label="Grid view"
-                  onClick={() => updateParams({ view: null })}
-                >
-                  <LayoutGrid className="size-3.5" aria-hidden="true" />
-                  Grid
-                </Button>
-                <Button
-                  type="button"
-                  size="xs"
-                  variant={viewMode === "list" ? "secondary" : "ghost"}
-                  aria-pressed={viewMode === "list"}
-                  aria-label="List view"
-                  onClick={() => updateParams({ view: "list" })}
-                >
-                  <List className="size-3.5" aria-hidden="true" />
-                  List
-                </Button>
-              </div>
+                <List className="size-3.5" aria-hidden="true" />
+                <span>List</span>
+              </button>
             </div>
           </div>
+        </div>
 
-          {/* Facet Filters */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <Select
-              value={companyFilter}
-              onValueChange={(value) => updateParams({ company: value === "all" ? null : value })}
+        {/* Facet Filters */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Select
+            value={companyFilter}
+            onValueChange={(value) => updateParams({ company: value === "all" ? null : value })}
+          >
+            <SelectTrigger
+              aria-label="Filter by company"
+              className="h-10 w-full rounded-xl border-white/15 bg-black/40 text-xs font-mono text-white/80"
             >
-              <SelectTrigger aria-label="Filter by company" className="w-full">
-                <SelectValue>
-                  {companyFilter === "all" ? "All Companies" : companyFilter}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Companies</SelectItem>
-                {companies.map((company) => (
-                  <SelectItem key={company} value={company}>
-                    {company}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              <SelectValue>
+                {companyFilter === "all" ? "All Companies" : companyFilter}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent className="border-white/15 bg-[#121212] text-white">
+              <SelectItem value="all">All Companies</SelectItem>
+              {companies.map((company) => (
+                <SelectItem key={company} value={company}>
+                  {company}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-            <Select
-              value={categoryFilter}
-              onValueChange={(value) => updateParams({ category: value === "all" ? null : value })}
+          <Select
+            value={categoryFilter}
+            onValueChange={(value) => updateParams({ category: value === "all" ? null : value })}
+          >
+            <SelectTrigger
+              aria-label="Filter by category"
+              className="h-10 w-full rounded-xl border-white/15 bg-black/40 text-xs font-mono text-white/80"
             >
-              <SelectTrigger aria-label="Filter by category" className="w-full">
-                <SelectValue>
-                  {categoryFilter === "all" ? "All Categories" : categoryFilter}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Categories</SelectItem>
-                {categories.map((category) => (
-                  <SelectItem key={category} value={category}>
-                    {category}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              <SelectValue>
+                {categoryFilter === "all" ? "All Categories" : categoryFilter}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent className="border-white/15 bg-[#121212] text-white">
+              <SelectItem value="all">All Categories</SelectItem>
+              {categories.map((category) => (
+                <SelectItem key={category} value={category}>
+                  {category}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-            <Select
-              value={industryFilter}
-              onValueChange={(value) => updateParams({ industry: value === "all" ? null : value })}
+          <Select
+            value={industryFilter}
+            onValueChange={(value) => updateParams({ industry: value === "all" ? null : value })}
+          >
+            <SelectTrigger
+              aria-label="Filter by industry"
+              className="h-10 w-full rounded-xl border-white/15 bg-black/40 text-xs font-mono text-white/80"
             >
-              <SelectTrigger aria-label="Filter by industry" className="w-full">
-                <SelectValue>
-                  {industryFilter === "all" ? "All Industries" : industryFilter}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Industries</SelectItem>
-                {industries.map((industry) => (
-                  <SelectItem key={industry} value={industry}>
-                    {industry}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              <SelectValue>
+                {industryFilter === "all" ? "All Industries" : industryFilter}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent className="border-white/15 bg-[#121212] text-white">
+              <SelectItem value="all">All Industries</SelectItem>
+              {industries.map((industry) => (
+                <SelectItem key={industry} value={industry}>
+                  {industry}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-            <Select
-              value={techFilter}
-              onValueChange={(value) => updateParams({ tech: value === "all" ? null : value })}
+          <Select
+            value={techFilter}
+            onValueChange={(value) => updateParams({ tech: value === "all" ? null : value })}
+          >
+            <SelectTrigger
+              aria-label="Filter by technology"
+              className="h-10 w-full rounded-xl border-white/15 bg-black/40 text-xs font-mono text-white/80"
             >
-              <SelectTrigger aria-label="Filter by technology" className="w-full">
-                <SelectValue>
-                  {techFilter === "all" ? "All Technologies" : techFilter}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Technologies</SelectItem>
-                {technologies.map((tech) => (
-                  <SelectItem key={tech} value={tech}>
-                    {tech}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+              <SelectValue>
+                {techFilter === "all" ? "All Technologies" : techFilter}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent className="border-white/15 bg-[#121212] text-white">
+              <SelectItem value="all">All Technologies</SelectItem>
+              {technologies.map((tech) => (
+                <SelectItem key={tech} value={tech}>
+                  {tech}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3 text-xs text-muted-foreground">
-            <motion.p
-              key={`${filteredProjects.length}-${viewMode}`}
-              initial={shouldReduceMotion ? false : { opacity: 0.65, y: -2 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.18 }}
-              className="font-mono"
-              aria-live="polite"
+        {/* Status Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 font-mono text-xs text-white/50">
+          <motion.p
+            key={`${filteredProjects.length}-${viewMode}`}
+            initial={shouldReduceMotion ? false : { opacity: 0.65, y: -2 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.18 }}
+            aria-live="polite"
+          >
+            Showing <span className="text-[#D0FF35] font-semibold">{filteredProjects.length}</span> of{" "}
+            {topLevelProjects.length} top-level entries ({totalPublishedCount} total published records
+            including grouped modules)
+          </motion.p>
+          {hasActiveFilters ? (
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 font-mono text-xs text-white/80 hover:border-[#D0FF35] hover:text-[#D0FF35] transition-colors cursor-pointer"
             >
-              Showing {filteredProjects.length} of {topLevelProjects.length} top-level entries (
-              {totalPublishedCount} total published records including grouped modules)
-            </motion.p>
-            {hasActiveFilters ? (
-              <Button type="button" size="xs" variant="ghost" onClick={clearAllFilters}>
-                <X className="size-3.5" aria-hidden="true" />
-                Clear all filters
-              </Button>
-            ) : null}
-          </div>
-        </CardContent>
-      </Card>
+              <X className="size-3.5" aria-hidden="true" />
+              <span>Clear all filters</span>
+            </button>
+          ) : null}
+        </div>
+      </div>
 
       {/* Empty State or Animated Catalog */}
       <AnimatePresence mode="wait">
@@ -368,20 +383,21 @@ export function ProjectsCatalog({
             initial={shouldReduceMotion ? false : MOTION_VARIANTS.filterItem.initial}
             animate={MOTION_VARIANTS.filterItem.animate}
             exit={shouldReduceMotion ? undefined : MOTION_VARIANTS.filterItem.exit}
+            className="rounded-2xl border border-white/10 bg-white/[0.02] py-16 px-6 text-center space-y-4"
           >
-            <Card className="border-border/80 bg-card/60 py-14 text-center">
-              <CardContent className="space-y-3">
-                <p className="font-heading text-lg font-semibold text-foreground">
-                  No projects match your current filters
-                </p>
-                <p className="mx-auto max-w-md text-sm text-muted-foreground">
-                  Try clearing your search keyword or resetting one of the company, category, industry, or technology filters.
-                </p>
-                <Button type="button" variant="outline" onClick={clearAllFilters}>
-                  Clear All Filters
-                </Button>
-              </CardContent>
-            </Card>
+            <p className="font-heading text-xl font-bold text-white">
+              No projects match your current filters
+            </p>
+            <p className="mx-auto max-w-md font-body text-sm text-white/60">
+              Try clearing your search keyword or resetting one of the company, category, industry, or technology filters.
+            </p>
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-2.5 font-mono text-xs font-semibold text-white hover:bg-[#D0FF35] hover:text-[#0C0C0C] hover:border-[#D0FF35] transition-all cursor-pointer"
+            >
+              Clear All Filters
+            </button>
           </motion.div>
         ) : (
           <motion.div
@@ -389,121 +405,12 @@ export function ProjectsCatalog({
             layout={!shouldReduceMotion}
             className={cn(
               viewMode === "grid"
-                ? "grid grid-cols-1 gap-6 md:grid-cols-2"
-                : "flex flex-col gap-5"
+                ? "grid grid-cols-1 gap-8 md:grid-cols-2"
+                : "flex flex-col gap-6"
             )}
           >
-            {filteredProjects.map((project) => {
+            {filteredProjects.map((project, index) => {
               const modules = modulesByPlatform[project.slug] ?? [];
-
-              const cardBody = (
-                <SpotlightCard className="flex h-full flex-col justify-between">
-                  <div className={cn("flex flex-1 flex-col", viewMode === "list" && "md:flex-row")}>
-                    {viewMode === "grid" ? <ConceptualPreview project={project} compact /> : null}
-
-                    <div className="flex flex-1 flex-col justify-between">
-                      <div>
-                        <CardHeader className="pt-5">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <Badge variant="outline" className="text-xs">
-                                {project.employer}
-                              </Badge>
-                              <Badge variant="secondary" className="font-mono text-[10px]">
-                                {projectKindLabels[project.kind]}
-                              </Badge>
-                              {project.featured ? (
-                                <Badge
-                                  variant="outline"
-                                  className="border-primary/35 bg-primary/10 font-mono text-[10px] text-primary"
-                                >
-                                  Featured
-                                </Badge>
-                              ) : null}
-                            </div>
-
-                            <Badge
-                              variant={
-                                project.caseStudyStatus === "overview" ? "secondary" : "outline"
-                              }
-                              className="font-mono text-[10px]"
-                            >
-                              {project.caseStudyStatus === "overview"
-                                ? "Overview Ready"
-                                : "Details Pending"}
-                            </Badge>
-                          </div>
-
-                          <CardTitle className="pt-2 text-lg">{project.title}</CardTitle>
-                          <CardDescription className="leading-relaxed">
-                            {project.shortDescription}
-                          </CardDescription>
-                        </CardHeader>
-
-                        <CardContent className="space-y-4 pt-3">
-                          <div className="flex flex-wrap gap-1.5">
-                            {project.technologies.map((tech) => (
-                              <Badge
-                                key={tech}
-                                variant="outline"
-                                className="bg-background/60 text-xs transition-colors hover:border-primary/40"
-                              >
-                                {tech}
-                              </Badge>
-                            ))}
-                          </div>
-
-                          {modules.length > 0 ? (
-                            <div className="space-y-2 rounded-xl border border-border/70 bg-background/50 p-3">
-                              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] text-primary uppercase">
-                                <Layers className="size-3.5" aria-hidden="true" />
-                                Grouped Modules ({modules.length})
-                              </p>
-                              <div className="flex flex-wrap gap-1.5">
-                                {modules.map((mod) => (
-                                  <Link
-                                    key={mod.slug}
-                                    href={`/projects/${mod.slug}`}
-                                    className="rounded-md border border-border/80 bg-card px-2 py-0.5 text-xs text-muted-foreground transition-colors outline-none hover:border-primary/40 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                                  >
-                                    {mod.title}
-                                  </Link>
-                                ))}
-                              </div>
-                            </div>
-                          ) : null}
-                        </CardContent>
-                      </div>
-
-                      <CardFooter className="mt-4 justify-between gap-3">
-                        <Link
-                          href={`/projects/${project.slug}`}
-                          data-cursor="project"
-                          data-cursor-label="Inspect"
-                          className="group/link inline-flex items-center gap-1.5 rounded text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
-                        >
-                          View Project
-                          <ArrowRight
-                            className="size-4 transition-transform group-hover/link:translate-x-0.5"
-                            aria-hidden="true"
-                          />
-                        </Link>
-                        {project.liveUrl ? (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                          >
-                            Live Site
-                            <ExternalLink className="size-3" aria-hidden="true" />
-                          </a>
-                        ) : null}
-                      </CardFooter>
-                    </div>
-                  </div>
-                </SpotlightCard>
-              );
 
               return (
                 <motion.div
@@ -514,13 +421,117 @@ export function ProjectsCatalog({
                   transition={{ duration: 0.25, ease: MOTION_EASES.framer.out }}
                   className="h-full"
                 >
-                  {viewMode === "grid" ? (
-                    <TiltCard maxTilt={2.5} className="h-full">
-                      {cardBody}
-                    </TiltCard>
-                  ) : (
-                    cardBody
-                  )}
+                  <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] hover:border-[#D0FF35]/40 transition-all duration-300">
+                    <div className={cn("flex flex-1 flex-col", viewMode === "list" && "md:flex-row")}>
+                      {viewMode === "grid" ? <ConceptualPreview project={project} compact /> : null}
+
+                      <div className="flex flex-1 flex-col justify-between p-6 sm:p-8 space-y-6">
+                        <div className="space-y-4">
+                          {/* Metadata Tags Row */}
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-mono text-xs font-bold text-[#D0FF35]">
+                                {String(index + 1).padStart(2, "0")}
+                              </span>
+                              <span className="font-mono text-xs text-white/60">
+                                {project.employer}
+                              </span>
+                              <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-white/70 uppercase">
+                                {projectKindLabels[project.kind]}
+                              </span>
+                              {project.featured ? (
+                                <span className="rounded-full border border-[#D0FF35]/35 bg-[#D0FF35]/10 px-2.5 py-0.5 font-mono text-[10px] text-[#D0FF35] uppercase">
+                                  Featured
+                                </span>
+                              ) : null}
+                            </div>
+
+                            <span className="font-mono text-[10px] tracking-wider text-white/40 uppercase">
+                              {project.caseStudyStatus === "overview"
+                                ? "Overview Ready"
+                                : "Details Pending"}
+                            </span>
+                          </div>
+
+                          {/* Title & Short Description */}
+                          <div>
+                            <Link
+                              href={`/projects/${project.slug}`}
+                              className="block group-hover:text-[#D0FF35] transition-colors"
+                            >
+                              <h2 className="font-heading text-xl sm:text-2xl font-bold text-white group-hover:text-[#D0FF35] transition-colors tracking-tight">
+                                {project.title}
+                              </h2>
+                            </Link>
+                            <p className="mt-2 font-body text-sm text-white/70 leading-relaxed">
+                              {project.shortDescription}
+                            </p>
+                          </div>
+
+                          {/* Technology Stack */}
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {project.technologies.map((tech) => (
+                              <span
+                                key={tech}
+                                className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-white/75"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+
+                          {/* Grouped Application Modules (if Platform) */}
+                          {modules.length > 0 ? (
+                            <div className="space-y-2.5 rounded-xl border border-white/10 bg-black/40 p-4">
+                              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#D0FF35] uppercase tracking-wider">
+                                <Layers className="size-3.5" aria-hidden="true" />
+                                Grouped Modules ({modules.length})
+                              </p>
+                              <div className="flex flex-wrap gap-1.5">
+                                {modules.map((mod) => (
+                                  <Link
+                                    key={mod.slug}
+                                    href={`/projects/${mod.slug}`}
+                                    className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-white/75 transition-colors hover:border-[#D0FF35] hover:text-[#D0FF35]"
+                                  >
+                                    {mod.title}
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          ) : null}
+                        </div>
+
+                        {/* Actions Footer */}
+                        <div className="flex items-center justify-between gap-4 border-t border-white/10 pt-5">
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            data-cursor="project"
+                            data-cursor-label="Inspect"
+                            className="group/link inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#D0FF35] uppercase tracking-wider hover:text-white transition-colors"
+                          >
+                            <span>View Case Study</span>
+                            <ArrowRight
+                              className="size-3.5 transition-transform group-hover/link:translate-x-1"
+                              aria-hidden="true"
+                            />
+                          </Link>
+
+                          {project.liveUrl ? (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 font-mono text-xs text-white/60 hover:text-white transition-colors"
+                            >
+                              <span>Live Site</span>
+                              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                            </a>
+                          ) : null}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
                 </motion.div>
               );
             })}

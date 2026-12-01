@@ -17,9 +17,8 @@ const NAV_ITEMS = [
   { number: "03", label: "Experience", href: "/experience" },
   { number: "04", label: "Projects", href: "/projects" },
   { number: "05", label: "Skills", href: "/skills" },
-  { number: "06", label: "Education", href: "/education" },
-  { number: "07", label: "Résumé", href: "/resume" },
-  { number: "08", label: "Contact", href: "/contact" },
+  { number: "06", label: "Résumé", href: "/resume" },
+  { number: "07", label: "Contact", href: "/contact" },
 ] as const;
 
 function isActiveRoute(pathname: string, href: string): boolean {
@@ -388,66 +387,6 @@ function SkillsVisual() {
   );
 }
 
-function EducationVisual() {
-  return (
-    <div className="flex flex-col justify-between h-full w-full">
-      <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <div className="flex items-center gap-2">
-          <span className="size-2.5 rounded-full bg-white/20" />
-          <span className="size-2.5 rounded-full bg-white/20" />
-          <span className="size-2.5 rounded-full bg-white/20" />
-        </div>
-        <span className="font-mono text-[11px] tracking-widest text-white/50 uppercase">
-          ACADEMIC_CREDENTIALS // SVIT
-        </span>
-      </div>
-
-      <div className="my-auto py-3.5 flex flex-col gap-3.5">
-        {/* Undergraduate Degree */}
-        <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4">
-          <div className="flex justify-between items-start">
-            <span className="font-mono text-[10px] text-[#D0FF35]">UNDERGRADUATE DEGREE</span>
-            <span className="font-mono text-xs font-semibold text-[#D0FF35] border border-[#D0FF35]/30 bg-[#D0FF35]/10 px-2.5 py-0.5 rounded-full">
-              CGPA: 8.4 / 10
-            </span>
-          </div>
-          <h4 className="font-heading font-bold text-white text-base mt-1.5">
-            Bachelor of Engineering (B.E.)
-          </h4>
-          <p className="font-body text-xs font-medium text-sky-300 mt-0.5">
-            Computer Engineering
-          </p>
-          <p className="font-mono text-[11px] text-white/60 mt-1.5">
-            Sardar Vallabhbhai Patel Institute of Technology (SVIT), Vasad
-          </p>
-          <p className="font-body text-[11px] text-white/50 mt-1">
-            Focus: Computer science fundamentals, algorithms, database systems &amp; software engineering.
-          </p>
-        </div>
-
-        {/* Prior Secondary Education */}
-        <div className="grid grid-cols-2 gap-2.5">
-          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-2.5">
-            <span className="font-mono text-[10px] text-white/50 block">HSC // SCIENCE STREAM</span>
-            <span className="font-heading font-semibold text-xs text-white block mt-0.5">Nutan Vidyalaya</span>
-            <span className="font-mono text-[10px] text-white/60">2016–2018 • 84%</span>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-2.5">
-            <span className="font-mono text-[10px] text-white/50 block">SSC // SECONDARY</span>
-            <span className="font-heading font-semibold text-xs text-white block mt-0.5">Nutan Vidyalaya</span>
-            <span className="font-mono text-[10px] text-white/60">2015–2016 • 83%</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between border-t border-white/[0.08] pt-3 font-mono text-[11px] text-white/50">
-        <span>VASAD, GUJARAT, INDIA</span>
-        <span>VERIFIED ACADEMIC PROFILE</span>
-      </div>
-    </div>
-  );
-}
-
 function ResumeVisual() {
   return (
     <div className="flex flex-col justify-between h-full w-full">
@@ -567,8 +506,6 @@ function PreviewVisual({ route }: { route: string }) {
       return <ProjectsVisual />;
     case "/skills":
       return <SkillsVisual />;
-    case "/education":
-      return <EducationVisual />;
     case "/resume":
       return <ResumeVisual />;
     case "/contact":
