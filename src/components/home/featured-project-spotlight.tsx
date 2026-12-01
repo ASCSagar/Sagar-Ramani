@@ -36,7 +36,6 @@ const FEATURED_MODULES = [
 
 export function FeaturedProjectSpotlight() {
   const sectionRef = useRef<HTMLElement>(null);
-  const leftContentRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const svgLinesRef = useRef<SVGGElement>(null);
   const nodeRefs = useRef<(SVGGElement | null)[]>([]);
@@ -48,10 +47,9 @@ export function FeaturedProjectSpotlight() {
       if (shouldReduceMotion) return;
 
       const section = sectionRef.current;
-      const leftContent = leftContentRef.current;
       const frame = frameRef.current;
       const linesGroup = svgLinesRef.current;
-      if (!section || !leftContent || !frame) return;
+      if (!section || !frame) return;
 
       const paths = linesGroup ? linesGroup.querySelectorAll<SVGPathElement>("path") : [];
 
@@ -72,19 +70,11 @@ export function FeaturedProjectSpotlight() {
         },
       });
 
-      // Left content subtle reveal
-      tl.fromTo(
-        leftContent,
-        { opacity: 0.4, y: 24 },
-        { opacity: 1, y: 0, ease: "none", duration: 0.4 }
-      );
-
       // Browser frame entry
       tl.fromTo(
         frame,
-        { opacity: 0.5, y: 32 },
-        { opacity: 1, y: 0, ease: "none", duration: 0.4 },
-        "<0.1"
+        { scale: 0.96, y: 24 },
+        { scale: 1, y: 0, ease: "none", duration: 0.4 }
       );
 
       // Progressive drawing of connecting workflow lines
@@ -123,7 +113,7 @@ export function FeaturedProjectSpotlight() {
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-20 items-center w-full">
         {/* Left Column: Heading, Description, Minimal Feature Grid & CTA (55% on desktop) */}
-        <div ref={leftContentRef} className="lg:col-span-7 flex flex-col justify-between select-none">
+        <div className="lg:col-span-7 flex flex-col justify-between select-none">
           {/* Eyebrow Label with Node Icon */}
           <div className="flex items-center gap-2">
             <span className="size-2 rounded-full bg-[#D0FF35] border border-[#0C0C0C]/60" />

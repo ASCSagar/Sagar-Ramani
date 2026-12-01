@@ -7,7 +7,6 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { MagneticButton } from "@/components/animations/magnetic-button";
 import { useAnimationSettings } from "@/components/providers/animation-provider";
 import { HeroSphereWrapper } from "@/components/three/hero-sphere-wrapper";
-import { MOTION_DURATIONS, MOTION_EASES } from "@/config/motion";
 import { profileData } from "@/data/profile";
 import { gsap, useGSAP } from "@/lib/gsap";
 
@@ -57,94 +56,13 @@ export function HeroSection() {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({
-          defaults: {
-            ease: MOTION_EASES.gsap.out,
-            duration: MOTION_DURATIONS.reveal,
-          },
+        // Background sphere subtle zoom-in only; hero typography remains immediately visible
+        gsap.from("[data-hero-sphere]", {
+          scale: 0.88,
+          duration: 1.5,
+          ease: "power2.out",
+          clearProps: "transform",
         });
-
-        // 1. Eyebrow scramble entrance
-        if (eyebrowRef.current) {
-          tl.fromTo(
-            eyebrowRef.current,
-            { opacity: 0, y: 16 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 1.1,
-              scrambleText: {
-                text: EYEBROW_TEXT,
-                chars: "upperCase",
-                revealDelay: 0.15,
-                speed: 0.35,
-              },
-              ease: "power2.out",
-            }
-          );
-        }
-
-        // 2. Main headline reveal
-        tl.from(
-          "[data-hero-heading]",
-          {
-            y: 36,
-            opacity: 0,
-            duration: 0.9,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-          },
-          "-=0.6"
-        )
-          // 3. Intro copy reveal
-          .from(
-            "[data-hero-copy]",
-            {
-              y: 24,
-              opacity: 0,
-              duration: 0.7,
-              ease: "power3.out",
-              clearProps: "transform,opacity",
-            },
-            "-=0.45"
-          )
-          // 4. CTA buttons reveal
-          .from(
-            "[data-hero-cta]",
-            {
-              y: 20,
-              opacity: 0,
-              duration: 0.6,
-              stagger: 0.1,
-              ease: "power2.out",
-              clearProps: "transform,opacity",
-            },
-            "-=0.35"
-          )
-          // 5. Scroll indicator reveal
-          .from(
-            "[data-hero-scroll]",
-            {
-              y: 16,
-              opacity: 0,
-              duration: 0.6,
-              ease: "power2.out",
-              clearProps: "transform,opacity",
-            },
-            "-=0.2"
-          )
-          // 6. Background sphere subtle zoom-in
-          .from(
-            "[data-hero-sphere]",
-            {
-              scale: 0.88,
-              opacity: 0,
-              duration: 1.5,
-              ease: "power2.out",
-              clearProps: "transform,opacity",
-            },
-            0
-          );
       });
 
       return () => {

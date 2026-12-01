@@ -1,10 +1,7 @@
 "use client";
 
-import { useRef } from "react";
 import { Bot, Code2, Layers } from "lucide-react";
 
-import { useAnimationSettings } from "@/components/providers/animation-provider";
-import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 interface Token {
@@ -44,102 +41,11 @@ const STATEMENT_TOKENS: Token[] = [
 ];
 
 export function TextRevealSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { shouldReduceMotion } = useAnimationSettings();
-
-  useGSAP(
-    () => {
-      const section = sectionRef.current;
-      if (!section) return;
-
-      const mm = gsap.matchMedia();
-
-      // Large viewports with adequate height: Pin + Scrub bidirectional reveal
-      mm.add(
-        "(min-width: 768px) and (min-height: 520px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          if (shouldReduceMotion) return;
-
-          const words = section.querySelectorAll<HTMLElement>("[data-reveal-word]");
-          if (!words.length) return;
-
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: section,
-              pin: true,
-              pinSpacing: true,
-              start: "top top",
-              end: "+=120%",
-              scrub: 0.5,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            },
-          });
-
-          tl.fromTo(
-            words,
-            {
-              opacity: 0.18,
-            },
-            {
-              opacity: 1,
-              stagger: 0.05,
-              ease: "none",
-            }
-          );
-        }
-      );
-
-      // Mobile or short viewports (fallback: unpinned scroll scrub to avoid clipping)
-      mm.add(
-        "(max-width: 767px), (max-height: 519px)",
-        () => {
-          if (shouldReduceMotion) return;
-
-          const words = section.querySelectorAll<HTMLElement>("[data-reveal-word]");
-          if (!words.length) return;
-
-          gsap.fromTo(
-            words,
-            {
-              opacity: 0.18,
-            },
-            {
-              opacity: 1,
-              stagger: 0.04,
-              ease: "none",
-              scrollTrigger: {
-                trigger: section,
-                start: "top 75%",
-                end: "bottom 35%",
-                scrub: 0.5,
-              },
-            }
-          );
-        }
-      );
-
-      // Reduced motion: reveal all words immediately without animation
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        const words = section.querySelectorAll<HTMLElement>("[data-reveal-word]");
-        if (words.length) {
-          gsap.set(words, { opacity: 1 });
-        }
-      });
-
-      return () => {
-        mm.revert();
-      };
-    },
-    { scope: sectionRef, dependencies: [shouldReduceMotion] }
-  );
-
   return (
     <section
-      ref={sectionRef}
       id="statement"
       aria-label="Professional Statement"
-      className="relative flex min-h-screen w-full flex-col justify-center bg-background px-4 sm:px-6 md:px-[2.5vw] py-16 sm:py-20 lg:py-24"
+      className="relative flex min-h-[75vh] w-full flex-col justify-center bg-background px-4 sm:px-6 md:px-[2.5vw] py-16 sm:py-20 lg:py-24"
     >
       {/* Restrict paragraph width to 81% on large desktop, leaving intentional negative space on the right */}
       <div className="w-full lg:w-[81%] text-left">
@@ -148,33 +54,29 @@ export function TextRevealSection() {
             02 {"//"} PROFESSIONAL STATEMENT
           </span>
         </div>
-        <p className="font-display text-[clamp(32px,4.4vw,88px)] font-medium tracking-[-0.038em] leading-[1.15] text-left">
-          {STATEMENT_TOKENS.map((token) => {
+
+        <p
+          aria-label="I'm a Full Stack Software Developer with 4+ years of experience building scalable web applications, enterprise SaaS platforms and intelligent AI-powered solutions."
+          className="font-heading text-[clamp(2rem,4.5vw+0.25rem,5.25rem)] font-semibold leading-[1.18] tracking-[-0.03em] text-foreground select-none"
+        >
+          {STATEMENT_TOKENS.map((token, idx) => {
+            const isLast = idx === STATEMENT_TOKENS.length - 1;
+
             if (token.type === "pill") {
               return (
                 <span
                   key={token.id}
-                  className="inline-flex items-center justify-center rounded-full bg-[#D0FF35] text-[#0C0C0C] shrink-0 select-none align-[-0.08em] mx-[0.22em] transition-transform duration-200"
-                  style={{ width: "1.65em", height: "0.85em" }}
+                  className="inline-flex align-middle items-center justify-center rounded-full border border-border/80 bg-surface-elevated/90 px-3 py-1 sm:px-4 sm:py-1.5 mx-1.5 shadow-sm -translate-y-0.5 sm:-translate-y-1 transition-colors hover:border-[#D0FF35]/60"
                   aria-hidden="true"
                 >
                   {token.icon === "code" && (
-                    <Code2
-                      className="stroke-[2.4] text-[#0C0C0C]"
-                      style={{ width: "0.54em", height: "0.54em" }}
-                    />
+                    <Code2 className="size-4 sm:size-6 lg:size-7 text-[#D0FF35]" />
                   )}
                   {token.icon === "layers" && (
-                    <Layers
-                      className="stroke-[2.4] text-[#0C0C0C]"
-                      style={{ width: "0.54em", height: "0.54em" }}
-                    />
+                    <Layers className="size-4 sm:size-6 lg:size-7 text-[#D0FF35]" />
                   )}
                   {token.icon === "bot" && (
-                    <Bot
-                      className="stroke-[2.4] text-[#0C0C0C]"
-                      style={{ width: "0.54em", height: "0.54em" }}
-                    />
+                    <Bot className="size-4 sm:size-6 lg:size-7 text-[#D0FF35]" />
                   )}
                 </span>
               );
@@ -183,16 +85,13 @@ export function TextRevealSection() {
             return (
               <span
                 key={token.id}
-                data-reveal-word
                 className={cn(
-                  "inline-block mr-[0.24em] will-change-[opacity] transition-colors duration-150",
-                  token.highlight
-                    ? "text-[#D0FF35] dark:text-[#D0FF35] text-accent-highlight"
-                    : "text-foreground"
+                  "inline-block",
+                  token.highlight ? "text-[#D0FF35]" : "text-foreground"
                 )}
-                style={shouldReduceMotion ? { opacity: 1 } : { opacity: 0.18 }}
               >
                 {token.text}
+                {!isLast ? "\u00A0" : ""}
               </span>
             );
           })}

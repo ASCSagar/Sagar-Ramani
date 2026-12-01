@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -31,53 +31,21 @@ const HEADLINE_LINES = [
   "Architecture",
 ];
 
-// Deterministic pseudo-random scatter coordinates based on character index
-function getDeterministicScatter(index: number) {
-  const seedX = Math.sin(index * 12.9898) * 43758.5453;
-  const normX = seedX - Math.floor(seedX);
-  const seedY = Math.sin(index * 78.233) * 43758.5453;
-  const normY = seedY - Math.floor(seedY);
-  const seedRot = Math.sin(index * 45.164) * 43758.5453;
-  const normRot = seedRot - Math.floor(seedRot);
-
-  return {
-    x: (normX - 0.5) * 160,
-    y: (normY - 0.5) * 200,
-    rotation: (normRot - 0.5) * 70,
-    opacity: 0.18 + normX * 0.15,
-  };
-}
-
 export function CinematicContactCTA() {
   const sectionRef = useRef<HTMLElement>(null);
-  const lettersContainerRef = useRef<HTMLHeadingElement>(null);
   const blobWrapperRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
 
   const { shouldReduceMotion } = useAnimationSettings();
-
-  // Structured lines, words, and characters for semantic markup and GSAP targeting
-  const structuredLines = useMemo(() => {
-    return HEADLINE_LINES.map((line) => {
-      const words = line.split(" ");
-      return words.map((word) => word.split(""));
-    });
-  }, []);
 
   useGSAP(
     () => {
       if (shouldReduceMotion) return;
 
       const section = sectionRef.current;
-      const lettersContainer = lettersContainerRef.current;
       const blobWrapper = blobWrapperRef.current;
-      const content = contentRef.current;
-      if (!section || !lettersContainer || !blobWrapper) return;
+      if (!section || !blobWrapper) return;
 
-      const letterElements = lettersContainer.querySelectorAll<HTMLSpanElement>(".scatter-char");
-      if (letterElements.length === 0) return;
-
-      // Master scrubbed ScrollTrigger timeline
+      // Master scrubbed ScrollTrigger timeline for the 3D liquid blob
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
@@ -87,51 +55,16 @@ export function CinematicContactCTA() {
         },
       });
 
-      // Synchronized organic blob entrance
+      // Synchronized organic blob scale transformation (text stays 100% visible)
       tl.fromTo(
         blobWrapper,
-        { scale: 0.55, opacity: 0.2 },
-        { scale: 1, opacity: 1, ease: "power1.out", duration: 1 },
+        { scale: 0.65 },
+        { scale: 1, ease: "power1.out", duration: 1 },
         0
       );
-
-      // Reversible scattered letters progressive assembly
-      letterElements.forEach((letter, i) => {
-        const scatter = getDeterministicScatter(i);
-        tl.fromTo(
-          letter,
-          {
-            x: scatter.x,
-            y: scatter.y,
-            rotation: scatter.rotation,
-            opacity: scatter.opacity,
-          },
-          {
-            x: 0,
-            y: 0,
-            rotation: 0,
-            opacity: 1,
-            ease: "power2.out",
-            duration: 1,
-          },
-          0
-        );
-      });
-
-      // Supporting narrative & CTA entrance
-      if (content) {
-        tl.fromTo(
-          content,
-          { opacity: 0, y: 24 },
-          { opacity: 1, y: 0, ease: "power1.out", duration: 0.6 },
-          0.4
-        );
-      }
     },
     { scope: sectionRef, dependencies: [shouldReduceMotion] }
   );
-
-  let globalCharIndex = 0;
 
   return (
     <section
@@ -159,45 +92,23 @@ export function CinematicContactCTA() {
         </span>
       </div>
 
-      {/* Cinematic Assembled Heading with Inversion Blending directly over the Blob */}
+      {/* Static High-Contrast Heading with Inversion Blending directly over the Blob */}
       <div className="relative z-10 w-full max-w-[92vw] xl:max-w-6xl mx-auto mix-blend-difference pointer-events-none select-none">
         <h2
-          ref={lettersContainerRef}
           id="contact-heading"
           aria-label={CONTACT_HEADLINE}
           className="font-display text-[clamp(2.75rem,6.8vw,6.5rem)] font-bold tracking-[-0.04em] text-white leading-[1.0] text-center"
         >
-          {structuredLines.map((lineWords, lineIndex) => (
+          {HEADLINE_LINES.map((line, lineIndex) => (
             <span key={lineIndex} className="block">
-              {lineWords.map((wordChars, wordIndex) => (
-                <span
-                  key={wordIndex}
-                  className="inline-block whitespace-nowrap mr-[0.26em] last:mr-0"
-                >
-                  {wordChars.map((char) => {
-                    const currentIndex = globalCharIndex++;
-                    return (
-                      <span
-                        key={currentIndex}
-                        aria-hidden="true"
-                        className="scatter-char inline-block will-change-transform"
-                      >
-                        {char}
-                      </span>
-                    );
-                  })}
-                </span>
-              ))}
+              {line}
             </span>
           ))}
         </h2>
       </div>
 
       {/* Supporting Copy, CTA Buttons & Direct Email Layer (Interactive & High Contrast) */}
-      <div
-        ref={contentRef}
-        className="relative z-20 mt-10 sm:mt-14 flex flex-col items-center w-full max-w-2xl text-center"
-      >
+      <div className="relative z-20 mt-10 sm:mt-14 flex flex-col items-center w-full max-w-2xl text-center">
         {/* Verified Supporting Description */}
         <p className="font-body text-base sm:text-lg text-white/75 leading-relaxed max-w-xl">
           Reach out via the validated contact form or connect directly through email, LinkedIn, or GitHub.

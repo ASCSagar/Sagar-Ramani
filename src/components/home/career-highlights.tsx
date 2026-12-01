@@ -9,7 +9,7 @@ import {
   getTotalCareerDurationFormatted,
 } from "@/data/experience";
 import { getPublishedProjects } from "@/data/projects";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 interface HighlightStatItem {
   id: string;
@@ -25,7 +25,6 @@ export function CareerHighlights() {
   const sectionRef = useRef<HTMLElement>(null);
   const statCardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const numberRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const { shouldReduceMotion } = useAnimationSettings();
 
@@ -84,11 +83,6 @@ export function CareerHighlights() {
                 ? stat.targetNumber.toFixed(stat.decimals)
                 : String(stat.targetNumber);
           }
-          const contentEl = contentRefs.current[idx];
-          if (contentEl) {
-            contentEl.style.opacity = "1";
-            contentEl.style.transform = "none";
-          }
         });
         return;
       }
@@ -98,7 +92,6 @@ export function CareerHighlights() {
       STATS_ITEMS.forEach((stat, idx) => {
         const cardEl = statCardRefs.current[idx];
         const numEl = numberRefs.current[idx];
-        const contentEl = contentRefs.current[idx];
         if (!cardEl || !numEl) return;
 
         const targetNum = stat.targetNumber;
@@ -120,28 +113,6 @@ export function CareerHighlights() {
           },
         });
         triggers.push(stNum);
-
-        // Supporting Content Subtle Scrubbed Reveal
-        if (contentEl) {
-          const tweenContent = gsap.fromTo(
-            contentEl,
-            { opacity: 0.25, y: 18 },
-            {
-              opacity: 1,
-              y: 0,
-              ease: "none",
-              scrollTrigger: {
-                trigger: cardEl,
-                start: "top 88%",
-                end: "top 52%",
-                scrub: 0.5,
-              },
-            }
-          );
-          if (tweenContent.scrollTrigger) {
-            triggers.push(tweenContent.scrollTrigger);
-          }
-        }
       });
 
       return () => {
@@ -216,12 +187,7 @@ export function CareerHighlights() {
                 </div>
 
                 {/* Supporting Description & Category Meta */}
-                <div
-                  ref={(el) => {
-                    contentRefs.current[actualIdx] = el;
-                  }}
-                  className="mt-4 sm:mt-6 flex flex-col space-y-2 max-w-lg"
-                >
+                <div className="mt-4 sm:mt-6 flex flex-col space-y-2 max-w-lg">
                   <p className="font-display text-lg sm:text-xl lg:text-2xl font-medium tracking-tight text-neutral-200 leading-snug">
                     {stat.label}
                   </p>
@@ -270,12 +236,7 @@ export function CareerHighlights() {
                 </div>
 
                 {/* Supporting Description & Category Meta */}
-                <div
-                  ref={(el) => {
-                    contentRefs.current[actualIdx] = el;
-                  }}
-                  className="mt-4 sm:mt-6 flex flex-col space-y-2 max-w-lg"
-                >
+                <div className="mt-4 sm:mt-6 flex flex-col space-y-2 max-w-lg">
                   <p className="font-display text-lg sm:text-xl lg:text-2xl font-medium tracking-tight text-neutral-200 leading-snug">
                     {stat.label}
                   </p>

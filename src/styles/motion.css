@@ -266,28 +266,25 @@
    Feature 08 — Professional Experience Timeline Styling
    ========================================================================== */
 .milestone-card .milestone-badge {
-  color: rgba(140, 140, 140, 0.45);
+  color: rgba(140, 140, 140, 0.75);
   transition: color 0.35s ease;
 }
 
 .milestone-card .milestone-title {
-  color: rgba(140, 140, 140, 0.4);
+  color: var(--foreground);
   transition: color 0.35s ease;
 }
 
 .milestone-card .milestone-meta {
-  opacity: 0.35;
-  transition: opacity 0.35s ease;
+  opacity: 1;
 }
 
 .milestone-card .milestone-desc {
-  opacity: 0.35;
-  transition: opacity 0.35s ease;
+  opacity: 0.85;
 }
 
 .milestone-card .milestone-techs {
-  opacity: 0.3;
-  transition: opacity 0.35s ease;
+  opacity: 1;
 }
 
 /* Active Highlighted State */
@@ -304,7 +301,7 @@
 }
 
 .milestone-card.is-active .milestone-desc {
-  opacity: 0.88;
+  opacity: 0.92;
 }
 
 .milestone-card.is-active .milestone-techs {
@@ -329,4 +326,178 @@
   stroke: #0C0C0C !important;
   stroke-width: 1.5px !important;
   filter: none !important;
+}
+
+/* ==========================================================================
+   About Page Interactive Motion Utilities
+   ========================================================================== */
+@keyframes about-svg-flow {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.about-particle-flow {
+  stroke-dasharray: 6 18;
+  animation: about-svg-flow 1.8s linear infinite;
+}
+
+.about-particle-flow-fast {
+  stroke-dasharray: 8 16;
+  animation: about-svg-flow 1.05s linear infinite;
+}
+
+@keyframes about-badge-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.about-badge-shimmer {
+  animation: about-badge-spin 4.5s linear infinite;
+}
+
+.about-border-trace-rect {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.group:hover .about-border-trace-rect {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-particle-flow,
+  .about-particle-flow-fast,
+  .about-badge-shimmer {
+    animation: none !important;
+  }
+
+  .about-border-trace-rect {
+    transition: none !important;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ==========================================================================
+   Experience Page Promotion Flow Utility
+   ========================================================================== */
+@keyframes exp-upward-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 36;
+  }
+}
+
+.exp-promo-flow {
+  stroke-dasharray: 5 7;
+  animation: exp-upward-flow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-promo-flow {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Projects Page Conceptual Previews (Pause Offscreen & Reduced Motion)
+   ========================================================================== */
+@keyframes proj-data-stream {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes proj-bar-pulse {
+  0%, 100% {
+    transform: scaleY(0.55);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes proj-packet-glide {
+  0% {
+    transform: translateX(-8px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateX(10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-8px);
+    opacity: 0.3;
+  }
+}
+
+@keyframes proj-typing-dot {
+  0%, 80%, 100% {
+    transform: translateY(0px);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+@keyframes proj-cart-hop {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(16px, -4px);
+  }
+}
+
+.proj-stream-line {
+  stroke-dasharray: 4 12;
+  animation: proj-data-stream 1.5s linear infinite;
+}
+
+.proj-bar-anim {
+  transform-origin: bottom;
+  animation: proj-bar-pulse 2.2s ease-in-out infinite;
+}
+
+.proj-packet-anim {
+  animation: proj-packet-glide 2.4s ease-in-out infinite;
+}
+
+.proj-typing-anim {
+  animation: proj-typing-dot 1.4s ease-in-out infinite;
+}
+
+.proj-cart-anim {
+  animation: proj-cart-hop 2.6s ease-in-out infinite;
+}
+
+.proj-preview-paused,
+.proj-preview-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proj-stream-line,
+  .proj-bar-anim,
+  .proj-packet-anim,
+  .proj-typing-anim,
+  .proj-cart-anim {
+    animation: none !important;
+  }
 }

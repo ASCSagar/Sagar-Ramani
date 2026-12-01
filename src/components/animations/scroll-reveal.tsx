@@ -3,13 +3,7 @@
 import { useRef, type ReactNode } from "react";
 
 import { useAnimationSettings } from "@/components/providers/animation-provider";
-import {
-  MOTION_DISTANCES,
-  MOTION_DURATIONS,
-  MOTION_EASES,
-  MOTION_STAGGER,
-  SCROLL_TRIGGER_DEFAULTS,
-} from "@/config/motion";
+import { MOTION_EASES } from "@/config/motion";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
@@ -26,52 +20,8 @@ interface ScrollRevealProps {
 export function ScrollReveal({
   children,
   className,
-  y = MOTION_DISTANCES.md,
-  x = 0,
-  delay = 0,
-  duration = MOTION_DURATIONS.reveal,
-  immediate = false,
 }: ScrollRevealProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { shouldReduceMotion } = useAnimationSettings();
-
-  useGSAP(
-    () => {
-      const element = containerRef.current;
-      if (!element || shouldReduceMotion) return;
-
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(element, {
-          y,
-          x,
-          opacity: 0,
-          delay,
-          duration,
-          ease: MOTION_EASES.gsap.out,
-          clearProps: "transform,opacity",
-          ...(immediate
-            ? {}
-            : {
-                scrollTrigger: {
-                  trigger: element,
-                  start: SCROLL_TRIGGER_DEFAULTS.start,
-                  once: SCROLL_TRIGGER_DEFAULTS.once,
-                },
-              }),
-        });
-      });
-
-      return () => mm.revert();
-    },
-    { scope: containerRef, dependencies: [shouldReduceMotion, y, x, delay, duration, immediate] }
-  );
-
-  return (
-    <div ref={containerRef} className={className}>
-      {children}
-    </div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 interface StaggerRevealProps {
@@ -86,49 +36,8 @@ interface StaggerRevealProps {
 export function StaggerReveal({
   children,
   className,
-  itemSelector = "[data-stagger-item]",
-  stagger = MOTION_STAGGER.base,
-  y = MOTION_DISTANCES.md,
-  duration = MOTION_DURATIONS.reveal,
 }: StaggerRevealProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { shouldReduceMotion } = useAnimationSettings();
-
-  useGSAP(
-    () => {
-      const container = containerRef.current;
-      if (!container || shouldReduceMotion) return;
-
-      const items = container.querySelectorAll(itemSelector);
-      if (items.length === 0) return;
-
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(items, {
-          y,
-          opacity: 0,
-          duration,
-          stagger,
-          ease: MOTION_EASES.gsap.out,
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: container,
-            start: SCROLL_TRIGGER_DEFAULTS.start,
-            once: SCROLL_TRIGGER_DEFAULTS.once,
-          },
-        });
-      });
-
-      return () => mm.revert();
-    },
-    { scope: containerRef, dependencies: [shouldReduceMotion, itemSelector, stagger, y, duration] }
-  );
-
-  return (
-    <div ref={containerRef} className={className}>
-      {children}
-    </div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 interface MaskRevealProps {
@@ -142,53 +51,8 @@ interface MaskRevealProps {
 export function MaskReveal({
   children,
   className,
-  direction = "up",
-  delay = 0,
-  duration = MOTION_DURATIONS.cinematic,
 }: MaskRevealProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { shouldReduceMotion } = useAnimationSettings();
-
-  useGSAP(
-    () => {
-      const element = containerRef.current;
-      if (!element || shouldReduceMotion) return;
-
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const fromClip =
-          direction === "up"
-            ? "inset(0% 0% 100% 0%)"
-            : "inset(0% 100% 0% 0%)";
-        gsap.fromTo(
-          element,
-          { clipPath: fromClip, opacity: 0.4 },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            opacity: 1,
-            delay,
-            duration,
-            ease: MOTION_EASES.gsap.expoOut,
-            clearProps: "clipPath,opacity",
-            scrollTrigger: {
-              trigger: element,
-              start: SCROLL_TRIGGER_DEFAULTS.start,
-              once: SCROLL_TRIGGER_DEFAULTS.once,
-            },
-          }
-        );
-      });
-
-      return () => mm.revert();
-    },
-    { scope: containerRef, dependencies: [shouldReduceMotion, direction, delay, duration] }
-  );
-
-  return (
-    <div ref={containerRef} className={cn("overflow-hidden", className)}>
-      {children}
-    </div>
-  );
+  return <div className={cn("overflow-hidden", className)}>{children}</div>;
 }
 
 interface ParallaxImageProps {
@@ -216,10 +80,10 @@ export function ParallaxImage({
       mm.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
         gsap.fromTo(
           inner,
-          { yPercent: -speed / 2, scale: 1.06 },
+          { yPercent: -speed / 2, scale: 1.08 },
           {
             yPercent: speed / 2,
-            scale: 1.06,
+            scale: 1.08,
             ease: MOTION_EASES.gsap.none,
             scrollTrigger: {
               trigger: wrapper,
