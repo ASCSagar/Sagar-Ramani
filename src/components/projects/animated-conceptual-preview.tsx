@@ -5,7 +5,7 @@ import { useReducedMotion } from "motion/react";
 import type { ProjectEntry } from "@/data/projects";
 
 export type ConceptualSurfaceTheme = "dark" | "light" | "lime";
-export type ConceptualVariant = "flagship" | "editorial" | "compact";
+export type ConceptualVariant = "flagship" | "editorial" | "compact" | "case-study";
 
 interface AnimatedConceptualPreviewProps {
   project: ProjectEntry;
@@ -110,7 +110,9 @@ export function AnimatedConceptualPreview({
   const t = THEME_TOKENS[surfaceTheme];
 
   const heightClass =
-    variant === "flagship"
+    variant === "case-study"
+      ? "min-h-[380px] sm:min-h-[440px] lg:min-h-[490px]"
+      : variant === "flagship"
       ? "min-h-[340px] sm:min-h-[410px] lg:min-h-[450px]"
       : variant === "compact"
       ? "h-[210px]"
@@ -576,6 +578,107 @@ export function AnimatedConceptualPreview({
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        );
+      }
+
+      case "truevalue-crm":
+      case "truevalue-appointments":
+      case "truevalue-marketing":
+      case "whatsapp-automation":
+      case "truevalue-pbx":
+      case "truevalue-siteflow": {
+        const moduleConfigs: Record<
+          string,
+          { label: string; badge: string; nodes: string[]; channel: string }
+        > = {
+          "truevalue-crm": {
+            label: "Customer Lifecycle Workspace",
+            badge: "TrueValue CRM",
+            nodes: ["Customer Records", "Pipeline Stages", "Lifecycle Sync"],
+            channel: "Platform Core ↔ CRM API",
+          },
+          "truevalue-appointments": {
+            label: "Scheduling & Calendar Mesh",
+            badge: "TrueValue Appointments",
+            nodes: ["Slot Allocation", "Booking Rules", "Calendar Sync"],
+            channel: "Platform Core ↔ Scheduling",
+          },
+          "truevalue-marketing": {
+            label: "Campaign Automation Engine",
+            badge: "TrueValue Marketing",
+            nodes: ["Audience Segments", "Campaign Workflows", "Outbound Flow"],
+            channel: "Platform Core ↔ Workflows",
+          },
+          "whatsapp-automation": {
+            label: "Webhook Messaging Pipeline",
+            badge: "WhatsApp Automation",
+            nodes: ["Inbound Webhook", "Event Trigger", "Automated Dispatch"],
+            channel: "Webhooks ↔ Messaging Bus",
+          },
+          "truevalue-pbx": {
+            label: "Cloud Telephony & Call Routing",
+            badge: "TrueValue PBX",
+            nodes: ["Voice Trunk", "Call Routing", "CRM Activity Sync"],
+            channel: "Telephony API ↔ Platform Core",
+          },
+          "truevalue-siteflow": {
+            label: "Web Site & Workflow Studio",
+            badge: "TrueValue SiteFlow",
+            nodes: ["Landing Flows", "Form Handlers", "Platform Lead Sync"],
+            channel: "Web Workflows ↔ Suite Hub",
+          },
+        };
+
+        const cfg = moduleConfigs[project.slug];
+
+        return (
+          <div className="relative flex flex-col justify-between h-full p-5 sm:p-6 gap-4">
+            <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.14em]">
+              <span className={t.muted}>{cfg.label}</span>
+              <span className={`px-2 py-0.5 rounded border ${t.borderStrong} ${t.heading}`}>
+                {cfg.badge}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-auto transition-transform duration-500 group-hover:-translate-y-1">
+              {cfg.nodes.map((node, idx) => (
+                <div
+                  key={node}
+                  className={`p-3.5 rounded-xl border flex flex-col justify-between gap-2.5 ${
+                    idx === 1 ? `${t.innerPanel} ${t.borderStrong}` : `${t.mutedPanel} ${t.border}`
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className={`text-[9px] font-mono uppercase ${t.muted}`}>
+                      Stage 0{idx + 1}
+                    </span>
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        idx === 1 ? "bg-[#D0FF35]" : "bg-current opacity-35"
+                      }`}
+                    />
+                  </div>
+                  <p className={`text-xs sm:text-sm font-semibold ${t.heading}`}>{node}</p>
+                  <div className="h-1 w-full rounded-full overflow-hidden bg-current/10">
+                    <div
+                      className={`h-full rounded-full proj-bar-anim ${t.accentBg}`}
+                      style={{
+                        width: idx === 1 ? "100%" : "68%",
+                        animationDelay: `${idx * 220}ms`,
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className={`px-3.5 py-2.5 rounded-xl border flex items-center justify-between ${t.innerPanel} ${t.border}`}>
+              <span className={`text-[10px] font-mono uppercase tracking-[0.12em] ${t.muted}`}>
+                {cfg.channel}
+              </span>
+              <span className="proj-packet-anim inline-block w-5 h-1.5 rounded-full bg-[#D0FF35]" />
             </div>
           </div>
         );
