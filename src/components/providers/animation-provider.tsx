@@ -73,6 +73,9 @@ function LenisGsapSync({ lenisRef }: { lenisRef: React.RefObject<LenisRef | null
   }, [lenisRef]);
 
   useEffect(() => {
+    if (typeof window !== "undefined" && !window.location.hash) {
+      lenisRef.current?.lenis?.scrollTo(0, { immediate: true });
+    }
     const rafId = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh();
     });
@@ -86,7 +89,7 @@ function LenisGsapSync({ lenisRef }: { lenisRef: React.RefObject<LenisRef | null
       cancelled = true;
       window.cancelAnimationFrame(rafId);
     };
-  }, [pathname]);
+  }, [pathname, lenisRef]);
 
   return null;
 }

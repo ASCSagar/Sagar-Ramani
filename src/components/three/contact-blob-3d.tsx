@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 import { useAnimationSettings } from "@/components/providers/animation-provider";
 import { detectWebGLSupport, prefersReducedMotion } from "@/lib/webgl";
+
+const subscribeNoop = () => () => {};
 
 // GLSL 3D Simplex noise
 const NOISE_GLSL = `
@@ -229,10 +231,21 @@ export function ContactBlob3D() {
   const [isVisible, setIsVisible] = useState(true);
 
   const { shouldReduceMotion } = useAnimationSettings();
+  const isMounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  );
+  const supportsWebGL = useSyncExternalStore(
+    subscribeNoop,
+    detectWebGLSupport,
+    () => false
+  );
   const hasWebGL =
-    typeof window !== "undefined"
-      ? detectWebGLSupport() && !prefersReducedMotion() && !shouldReduceMotion
-      : true;
+    isMounted &&
+    supportsWebGL &&
+    !prefersReducedMotion() &&
+    !shouldReduceMotion;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -290,7 +303,8 @@ export function ContactBlob3D() {
     >
       <Canvas
         camera={{ position: [0, 0, 5.6], fov: 42 }}
-        dpr={typeof window !== "undefined" ? Math.min(window.devicePixelRatio, 1.5) : 1}
+        dpr={isMounted ? Math.min(window.devicePixelRatio, 1.5) : 1}
+        frameloop={isVisible ? "always" : "never"}
         gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
         className="w-full h-full pointer-events-none"
       >

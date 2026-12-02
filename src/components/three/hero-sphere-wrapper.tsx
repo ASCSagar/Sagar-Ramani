@@ -46,13 +46,9 @@ interface HeroSphereWrapperProps {
 export function HeroSphereWrapper({ variant = "background" }: HeroSphereWrapperProps = {}) {
   const { ambientMotionPaused } = useAnimationSettings();
   const { qualityTier } = useMotionCapabilities();
-  const [fallbackReason, setFallbackReason] = useState<SphereFallbackReason | null>(() => {
-    if (typeof window !== "undefined") {
-      if (prefersReducedMotion()) return "reduced-motion";
-      if (!detectWebGLSupport()) return "webgl-unavailable";
-    }
-    return "loading";
-  });
+  // Initialize deterministically as "loading" on both SSR and initial client hydration
+  // to avoid hydration mismatch before useEffect evaluates WebGL & reduced motion.
+  const [fallbackReason, setFallbackReason] = useState<SphereFallbackReason | null>("loading");
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");

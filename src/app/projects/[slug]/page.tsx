@@ -38,6 +38,7 @@ export async function generateMetadata({
       title: "Project Not Found",
       description: "The requested project case study could not be found.",
       path: `/projects/${slug}`,
+      noIndex: true,
     });
   }
 
@@ -45,6 +46,8 @@ export async function generateMetadata({
     title: project.seo?.title ?? project.title,
     description: project.seo?.description ?? project.shortDescription,
     path: `/projects/${project.slug}`,
+    ogType: "article",
+    image: `${siteConfig.siteUrl}/projects/${project.slug}/opengraph-image`,
   });
 }
 

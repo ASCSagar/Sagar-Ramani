@@ -24,7 +24,8 @@ export function FooterReveal({ children }: FooterRevealProps) {
     if (!content) return;
 
     const updateDimensions = () => {
-      const height = content.offsetHeight;
+      const inner = content.firstElementChild as HTMLElement | null;
+      const height = inner ? inner.offsetHeight : content.scrollHeight;
       const windowHeight = window.innerHeight;
       const availableHeight = windowHeight - HEADER_HEIGHT;
 
@@ -73,13 +74,13 @@ export function FooterReveal({ children }: FooterRevealProps) {
 
   // Fallback for reduced motion or overflowing screens: render normal static block flow
   if (shouldReduceMotion || !isSupported) {
-    return <div className="relative z-0 w-full">{children}</div>;
+    return <div className="relative z-0 w-full print:hidden">{children}</div>;
   }
 
   return (
     <div
       ref={containerRef}
-      className="relative z-0 w-full"
+      className="relative z-0 w-full print:hidden"
       style={{ height: footerHeight > 0 ? `${footerHeight}px` : "auto" }}
     >
       <div
